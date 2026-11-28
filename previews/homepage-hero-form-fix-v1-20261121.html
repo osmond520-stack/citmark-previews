@@ -1670,7 +1670,7 @@ tr.sr-dots{display:none}
               .then(function (r) { return r.ok ? r.json() : null; })
               .then(function (me) {
                 if (me && me.email && String(me.email).toLowerCase() === email.toLowerCase()) {
-                  window.location.href = "/dashboard/";
+                  window.location.href = "https://citmark.com/dashboard/";
                   return;
                 }
                 openRegister();

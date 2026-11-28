@@ -2768,7 +2768,7 @@ document.querySelectorAll("[data-view]").forEach(function (b) {
       else if (k === 'help') { go('help'); }
       else if (k === 'logout') {
         fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' })
-          .then(function () { window.location.href = '/'; })
+          .then(function () { window.location.href = 'https://citmark.com/'; })
           .catch(function () { showToast('Could not sign out. Check your connection and try again.'); });
       }
     });
@@ -3096,7 +3096,7 @@ document.querySelectorAll("[data-view]").forEach(function (b) {
     us.addEventListener('click', function () {
       shopifyState(function (on) {
         if (on) secShow('Unbind Shopify?', 'This will disconnect Shopify from your CitMark account.', 'shopify');
-        else window.location.href = '/auth/shopify/login';
+        else window.location.href = 'https://citmark.com/auth/shopify/login';
       });
     });
     shopifyLabel();

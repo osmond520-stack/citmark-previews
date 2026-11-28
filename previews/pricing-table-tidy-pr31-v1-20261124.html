@@ -618,7 +618,7 @@ a{color:inherit;text-decoration:none}
       var v = (input.value || "").trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) { input.focus(); input.setCustomValidity("Enter a valid email address."); input.reportValidity(); return; }
       input.setCustomValidity("");
-      location.href = "/signup/?email=" + encodeURIComponent(v);
+      location.href = "https://citmark.com/signup/?email=" + encodeURIComponent(v);
     });
   });
   var burger = document.getElementById("burger"), menu = document.getElementById("mmenu");

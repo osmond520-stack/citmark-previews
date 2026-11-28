@@ -2822,7 +2822,7 @@ document.querySelectorAll("[data-view]").forEach(function (b) {
       else if (k === 'help') { go('help'); }
       else if (k === 'logout') {
         fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' })
-          .then(function () { window.location.href = '/'; })
+          .then(function () { window.location.href = 'https://citmark.com/'; })
           .catch(function () { showToast('Could not sign out. Check your connection and try again.'); });
       }
     });
@@ -3159,7 +3159,7 @@ document.querySelectorAll("[data-view]").forEach(function (b) {
     us.addEventListener('click', function () {
       shopifyState(function (on) {
         if (on) secShow('Unbind Shopify?', 'This will disconnect Shopify from your CitMark account.', 'shopify');
-        else window.location.href = '/auth/shopify/login';
+        else window.location.href = 'https://citmark.com/auth/shopify/login';
       });
     });
     shopifyLabel();
@@ -4457,7 +4457,7 @@ window.T7History = { _setRunsForTest: function(r){ RUNS = r; renderRuns(); rende
         slot.setAttribute("data-bn-done", "1");
         slot.innerHTML = '<div class="big">\u25CE</div><p><b>No brand.</b><br/>Add your brand to run your first snapshot and see how AI describes it.</p><p style="margin-top:12px"><button class="btn" type="button" id="ovAddBrand">Add your brand</button></p>';
         var ob = document.getElementById("ovAddBrand");
-        if (ob) ob.addEventListener("click", function () { location.href = "/dashboard/brands/new"; });
+        if (ob) ob.addEventListener("click", function () { location.href = "https://citmark.com/dashboard/brands/new"; });
       }
     }
     list.innerHTML = (brands || []).map(function (b) {
@@ -4487,7 +4487,7 @@ window.T7History = { _setRunsForTest: function(r){ RUNS = r; renderRuns(); rende
     u.searchParams.set("brand", id);
     location.href = u.toString();
   });
-  addBtn.addEventListener("click", function () { location.href = "/dashboard/brands/new"; });
+  addBtn.addEventListener("click", function () { location.href = "https://citmark.com/dashboard/brands/new"; });
   upgBtn.addEventListener("click", function () { closeMenu(); if (typeof window.go === "function") window.go("plan"); });
   function refresh() {
   fetch("/brands", { credentials: "same-origin" })
@@ -4546,14 +4546,14 @@ window.T7History = { _setRunsForTest: function(r){ RUNS = r; renderRuns(); rende
       var name = nameIn.value.trim(), domain = domIn.value.trim();
       if (!name) { err.textContent = msg("brand_name_required"); err.hidden = false; return; }
       if (!domain) { err.textContent = msg("brand_domain_required"); err.hidden = false; return; }
-      if (isDemo()) { location.href = "/dashboard?brand=demo"; return; }
+      if (isDemo()) { location.href = "https://citmark.com/dashboard?brand=demo"; return; }
       submit.disabled = true;
       var old = submit.textContent; submit.textContent = "Adding\u2026";
       function bnPayload(n, d) { var p = { name: n, domain: d }; var mk = document.getElementById("bnMarket"); if (mk && mk.value) p.market = mk.value; return p; }
       fetch("/brands", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(bnPayload(name, domain)) })
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (body) { return { ok: r.ok, body: body }; }); })
         .then(function (res) {
-          if (res.ok && res.body && res.body.id) { location.href = "/dashboard?brand=" + encodeURIComponent(res.body.id); return; }
+          if (res.ok && res.body && res.body.id) { location.href = "https://citmark.com/dashboard?brand=" + encodeURIComponent(res.body.id); return; }
           submit.disabled = false; submit.textContent = old;
           err.textContent = msg(res.body && res.body.detail);
           err.hidden = false;

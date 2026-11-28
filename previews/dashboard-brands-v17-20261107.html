@@ -2872,7 +2872,7 @@ document.querySelectorAll("[data-view]").forEach(function (b) {
       else if (k === 'help') { go('help'); }
       else if (k === 'logout') {
         fetch('/auth/logout', { method: 'POST', credentials: 'same-origin' })
-          .then(function () { window.location.href = '/'; })
+          .then(function () { window.location.href = 'https://citmark.com/'; })
           .catch(function () { showToast('Could not sign out. Check your connection and try again.'); });
       }
     });
@@ -3209,7 +3209,7 @@ document.querySelectorAll("[data-view]").forEach(function (b) {
     us.addEventListener('click', function () {
       shopifyState(function (on) {
         if (on) secShow('Unbind Shopify?', 'This will disconnect Shopify from your CitMark account.', 'shopify');
-        else window.location.href = '/auth/shopify/login';
+        else window.location.href = 'https://citmark.com/auth/shopify/login';
       });
     });
     shopifyLabel();
@@ -4615,7 +4615,7 @@ window.T7History = { _setRunsForTest: function(r){ RUNS = r; renderRuns(); rende
       fetch("/brands", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(bnPayload(name, domain)) })
         .then(function (r) { return r.json().catch(function () { return null; }).then(function (body) { return { ok: r.ok, body: body }; }); })
         .then(function (res) {
-          if (res.ok && res.body && res.body.id) { location.href = "/dashboard?brand=" + encodeURIComponent(res.body.id); return; }
+          if (res.ok && res.body && res.body.id) { location.href = "https://citmark.com/dashboard?brand=" + encodeURIComponent(res.body.id); return; }
           submit.disabled = false; submit.textContent = old;
           err.textContent = msg(res.body && res.body.detail);
           err.hidden = false;
