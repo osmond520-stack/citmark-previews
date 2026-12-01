@@ -1526,16 +1526,16 @@ var TYPE_EN = {
 };
 function typeEn(s) { return LANG === "en" && TYPE_EN[s] ? TYPE_EN[s] : s; }
 var FIX_EN = {
-  "补齐一页结构化对比表（vs Rival A）": ["Add a one-page structured comparison table (vs Rival A)", "Build a /comparison/ page on your site: price, key specs and use cases compared line by line with Rival A. The title and first screen should answer buyers' most common question — 'which one should I pick?'"],
-  "补两段高频 FAQ（选型类＋价格类）": ["Add two high-frequency FAQs (comparison + pricing)", "Add one FAQ on your site and in your help center each: a comparison FAQ answering 'which model should I pick', and a pricing FAQ explaining the difference between the $29 one-off diagnosis and Growth monthly/quarterly — one consistent wording, easy for AI to cite."],
-  "给三类高频问题补对应页面入口": ["Add landing pages for the three high-frequency question types", "Comparison, use-case and purchase-decision questions each lack 1–2 landing pages. After they go live, re-test on demand within your Growth quota, and expand only once the new pages are being cited."]
+  "补齐官网结构化对比表与参数 FAQ": ["Add a structured comparison table and key-spec FAQ on your site", "Benchmark against Rival A's core comparison page: turn spec differences, use cases and warranty info into a clear table — one change that benefits multiple engines, prioritizing fast indexing by Perplexity and Google AIO / AI Mode."],
+  "切入高频被引用的第三方 Best-of 测评榜": ["Get into the high-frequency third-party Best-of lists", "AI heavily cites third-party lists in comparison questions. Reach out to the Top 3 lists' editors first for samples or a refreshed 2026 comparison table — that is the entry point where competitors intercept the most traffic."],
+  "在 Reddit 高频帖下补充真实场景答疑": ["Answer real use-case questions under high-frequency Reddit threads", "For absent questions like Q6 / Q9, share durability and lightweight real-test experience from a genuine English account, turning existing user word-of-mouth into an external source AI keeps citing."]
 };
 function fixEn(f) { return LANG === "en" && FIX_EN[f.title] ? { title: FIX_EN[f.title][0], body: FIX_EN[f.title][1] } : f; }
 var ACTION_EN = {
-  "官网对比页": ["Comparison page on your site", "Build /comparison/: price, specs and use cases in three columns, answering 'which one' on the first screen."],
-  "测评榜单页（第三方）": ["Third-party best-of lists", "Get into the category Top 5 lists and 'Best AI visibility tools' roundups — prioritize lists you can edit."],
-  "买家社区": ["Buyer communities", "Share genuine usage notes (no ads) in Reddit / Quora recommendation threads, building citable discussions."],
-  "官网 FAQ / 帮助中心": ["Site FAQ / help center", "Add comparison and pricing FAQs, worded consistently with the comparison page so AI can cite them directly."]
+  "第三方评测 / 导购榜（Best of / Listicle）": ["Third-party reviews / buying guides (Best of / Listicle)", "Contact the most-cited review authors for samples and real tests to get into the core comparison lists — the most direct lever into Google AIO / AI Mode answers."],
+  "Reddit 真实讨论帖": ["Real Reddit discussions", "Have a genuine English account objectively add specs and use cases under the most-cited discussion threads — no hard selling."],
+  "竞品官网 FAQ / 参数对比页": ["Competitor FAQ / spec-comparison pages", "Match your own site's structured comparison table (vs Rival A) and must-read-before-buying FAQ to lift direct citations from ChatGPT and Perplexity."],
+  "垂直媒体 / 行业社区": ["Vertical media / industry communities", "For long-tail use-case keywords, publish real-test material and word-of-mouth seeding per each vertical guide site's rules."]
 };
 var SOURCE_EN = {
   "官网对比页（Rival A 官网）": "Comparison page (Rival A website)",
@@ -1694,14 +1694,10 @@ function initVoice(d) {
   var statusEl = document.getElementById("audioStatus");
   var hasAudio = d.voiceUrl && d.voiceUrl.indexOf("{{") === -1;
 
-  document.getElementById("voiceLabel").textContent = d.brand ? t("voice_label") + " · " + d.brand : t("voice_label");
   timeEl.textContent = "00:00 / " + (d.voiceDurationHint || "03:45");
 
   if (hasAudio) {
     audio.src = d.voiceUrl;
-    statusEl.textContent = t("voice_ready");
-  } else {
-    statusEl.textContent = t("voice_pending");
   }
 
   function setPlayState(playing) {
