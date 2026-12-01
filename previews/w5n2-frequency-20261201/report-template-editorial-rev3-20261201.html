@@ -143,11 +143,11 @@ body.is-wechat .wx-only { display: block; }
   border-bottom: 1px solid var(--rule);
 }
 .sec-head {
-  display: grid;
-  grid-template-columns: 56px 1fr;
-  gap: 12px;
-  align-items: baseline;
+  display: block;
   margin-bottom: 24px;
+}
+.sec-num {
+  margin-bottom: 4px;
 }
 .sec-num {
   font-family: var(--mono);
@@ -172,9 +172,6 @@ body.is-wechat .wx-only { display: block; }
   margin: 0;
 }
 .sec-body {
-  padding-left: 68px;
-}
-#sec-records .sec-body {
   padding-left: 0;
 }
 
@@ -564,15 +561,15 @@ body.is-wechat .wx-only { display: block; }
 
 .matrix-head {
   display: grid;
-  grid-template-columns: 1fr repeat(5, 58px);
+  grid-template-columns: 1fr repeat(5, 68px);
   gap: 8px;
   padding: 10px 0;
   border-top: 1.5px solid var(--ink);
   border-bottom: 1px solid var(--ink);
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--muted);
   text-transform: uppercase;
 }
@@ -588,7 +585,7 @@ details.q-row summary {
   list-style: none;
   cursor: pointer;
   display: grid;
-  grid-template-columns: 1fr repeat(5, 58px);
+  grid-template-columns: 1fr repeat(5, 68px);
   gap: 8px;
   align-items: center;
   padding: 13px 0;
