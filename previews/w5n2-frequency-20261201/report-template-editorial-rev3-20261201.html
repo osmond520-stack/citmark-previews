@@ -881,6 +881,9 @@ details.q-row summary:hover { background: rgba(25, 22, 19, 0.03); }
 }
 @media (max-width: 360px) {
   .convert-block h2 { font-size: 22px; }
+  .kicker { font-size: 9px; letter-spacing: .03em; }
+  .kicker-deep { display: none; }
+  .lang-switch button { padding: 2px 6px; font-size: 11px; }
 }
 
 @media print {
@@ -912,7 +915,7 @@ details.q-row summary:hover { background: rgba(25, 22, 19, 0.03); }
 
   <!-- Masthead -->
   <header class="masthead">
-    <div class="kicker"><span>CitMark · Deep Diagnosis Brief</span><span class="lang-switch" id="langSwitch"><button type="button" data-lang="zh" class="active">中文</button><span class="lang-sep">/</span><button type="button" data-lang="en">EN</button></span></div>
+    <div class="kicker"><span>CitMark · <span class="kicker-deep">Deep </span>Diagnosis Brief</span><span class="lang-switch" id="langSwitch"><button type="button" data-lang="zh" class="active">中文</button><span class="lang-sep">/</span><button type="button" data-lang="en">EN</button></span></div>
     <h1 id="reportTitle">AI 搜索可见度深度诊断</h1>
     <div class="meta-row" id="reportMeta"></div>
     <div class="meta-note" data-i18n="meta_note">通常 3 个工作日内交付 · 本次交付为标准自助诊断报告，不含 1 对 1 讲读与咨询。</div>
