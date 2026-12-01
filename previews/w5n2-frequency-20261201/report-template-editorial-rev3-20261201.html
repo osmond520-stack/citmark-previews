@@ -936,13 +936,13 @@ details.q-row summary:hover { background: rgba(25, 22, 19, 0.03); }
     </div>
   </section>
 
-  <!-- 02 · 中文 AI 语音精讲（置顶第二屏） -->
+  <!-- 02 · AI 语音精讲（置顶第二屏） -->
   <section class="sec" id="sec-voice">
     <div class="sec-head">
       <div class="sec-num">02</div>
       <div class="sec-title-wrap">
         <div class="sec-eyebrow">Audio Briefing · 3–5 Min</div>
-        <h2 data-i18n="s02_title">中文 AI 语音精讲</h2>
+        <h2 data-i18n="s02_title">AI 语音精讲</h2>
       </div>
     </div>
     <div class="sec-body">
@@ -955,7 +955,7 @@ details.q-row summary:hover { background: rgba(25, 22, 19, 0.03); }
           </button>
           <div class="audio-track-wrap">
             <div class="audio-title">
-              <span id="voiceLabel">中文精讲</span>
+              <span id="voiceLabel">中文语音精讲</span>
               <span class="audio-time" id="audioTime">00:00 / 03:45</span>
             </div>
             <div class="progress-rail" id="progressRail">
@@ -1081,7 +1081,7 @@ details.q-row summary:hover { background: rgba(25, 22, 19, 0.03); }
         <tr>
           <td data-i18n="cmp_voice">语音精讲</td>
           <td data-i18n="cmp_voice_now">本次 1 次（3–5 分钟）</td>
-          <td data-i18n="cmp_voice_growth">月度中文 AI 语音复盘</td>
+          <td data-i18n="cmp_voice_growth">月度中英双语 AI 语音复盘</td>
         </tr>
         <tr>
           <td data-i18n="cmp_verify">改后验证</td>
@@ -1166,6 +1166,10 @@ var REPORT_DATA = {
   checkoutQuarterly: "{{CHECKOUT_URL_QUARTERLY}}",
   checkoutMonthly: "{{CHECKOUT_URL_MONTHLY}}",
   voiceUrl: "{{VOICE_URL}}",
+  voiceUrlZh: "{{VOICE_URL_ZH}}",
+  voiceUrlEn: "{{VOICE_URL_EN}}",
+  voiceDurationZh: "03:45",
+  voiceDurationEn: "03:45",
   voiceDurationHint: "03:45",
   engines: ["ChatGPT", "Gemini", "Google AIO / AI Mode", "Perplexity", "DeepSeek"],
   engineShort: ["ChatGPT", "Gemini", "AIO / Mode", "Perplexity", "DeepSeek"],
@@ -1275,7 +1279,7 @@ var I18N = {
     meta_date: "日期",
     sample_text: "15 题 × 5 引擎 × 3 轮 = 225 runs",
     s01_title: "一页结论",
-    s02_title: "中文 AI 语音精讲",
+    s02_title: "AI 语音精讲",
     s02_intro: "建议边听边向下浏览：三分钟讲清最大缺口在哪、头号竞品靠什么页面抢位、本周最先改哪一处，方便直接转发给运营落地。",
     s03_title: "谁在抢你的核心下单词",
     s04_title: "AI 在引用谁，你就该去哪里",
@@ -1293,10 +1297,11 @@ var I18N = {
     tk_comp_body: "{comp} 在 <b>{n} 题</b>稳居前排，主要依靠官网对比页与第三方 Best-of 测评榜占据推荐位。",
     tk_action_key: "本周优先动作",
     tk_action_body: "先补齐官网结构化对比表与参数 FAQ（见 05 修复清单第 1 步），优先撬动 Perplexity 与 Google AIO / AI Mode 的实时收录。",
-    voice_label: "中文精讲",
+    voice_label: "中文语音精讲",
     voice_ready: "点击播放按钮收听完整语音精讲，支持 1.0x / 1.25x / 1.5x 倍速切换。",
     voice_pending: "语音精讲生成中，交付后可在此收听。",
     voice_not_ready: "语音精讲尚未生成，交付后可在此收听。",
+    voice_fallback: "当前语言的语音尚未就绪，先为你播放另一语言版本。",
     bar_unit: " / 15 题",
     th_q: "题号",
     th_intent: "意图分类",
@@ -1349,7 +1354,7 @@ var I18N = {
     cmp_rewrite_growth: "每月 2–3 段 FAQ / 对比页英文改稿",
     cmp_voice: "语音精讲",
     cmp_voice_now: "本次 1 次（3–5 分钟）",
-    cmp_voice_growth: "月度中文 AI 语音复盘",
+    cmp_voice_growth: "月度中英双语 AI 语音复盘",
     cmp_verify: "改后验证",
     cmp_verify_growth: "页面上线后随时按需手动复测",
     cmp_engine: "可选扩展引擎",
@@ -1395,7 +1400,7 @@ var I18N = {
     meta_date: "Date",
     sample_text: "15 questions × 5 engines × 3 rounds = 225 runs",
     s01_title: "One-Page Conclusion",
-    s02_title: "Chinese AI Audio Briefing",
+    s02_title: "AI Audio Briefing",
     s02_intro: "Listen while you scroll: in three minutes it explains where the biggest gap is, which pages the top competitor uses to take your spots, and what to fix first this week — easy to forward to your team.",
     s03_title: "Who Is Taking Your Core Keywords",
     s04_title: "Who AI Cites Is Where You Should Be",
@@ -1413,10 +1418,11 @@ var I18N = {
     tk_comp_body: "{comp} holds the top spots in <b>{n} questions</b>, mainly through its comparison pages and third-party Best-of lists.",
     tk_action_key: "Priority action this week",
     tk_action_body: "First, complete the structured comparison table and parameter FAQ on your site (see fix list step 1), targeting Perplexity and Google AIO / AI Mode for fast indexing.",
-    voice_label: "Chinese briefing",
+    voice_label: "English audio briefing",
     voice_ready: "Tap play to listen to the full briefing. Speeds: 1.0x / 1.25x / 1.5x.",
     voice_pending: "The audio briefing is being generated — you'll be able to listen here once delivered.",
     voice_not_ready: "The audio briefing isn't ready yet — it will be available here once delivered.",
+    voice_fallback: "The briefing in this language isn't ready yet — playing the other language version for now.",
     bar_unit: " / 15 questions",
     th_q: "#",
     th_intent: "Intent",
@@ -1469,7 +1475,7 @@ var I18N = {
     cmp_rewrite_growth: "2–3 FAQ / comparison-page rewrites per month",
     cmp_voice: "Audio briefing",
     cmp_voice_now: "1 included (3–5 min)",
-    cmp_voice_growth: "Monthly Chinese AI audio review",
+    cmp_voice_growth: "Monthly bilingual AI audio review",
     cmp_verify: "Post-fix verification",
     cmp_verify_growth: "Manual re-test anytime after your pages go live",
     cmp_engine: "Optional extra engines",
@@ -1556,13 +1562,17 @@ function detectLang() {
   return "zh";
 }
 function setLang(l) {
-  LANG = (l === "en") ? "en" : "zh";
+  var nl = (l === "en") ? "en" : "zh";
+  if (nl === LANG) return;
+  pauseVoiceUI();
+  LANG = nl;
   try {
     var u = new URL(window.location.href);
     u.searchParams.set("lang", LANG);
     history.replaceState(null, "", u.toString());
   } catch (e) {}
   applyLanguage();
+  syncVoiceTrack(REPORT_DATA, true);
 }
 function showToast(msg) {
   var el = document.getElementById("ctaToast");
@@ -1572,13 +1582,58 @@ function showToast(msg) {
   clearTimeout(showToast._t);
   showToast._t = setTimeout(function() { el.classList.remove("show"); }, 3500);
 }
+/* ---------- 双语双轨语音：按当前语言取轨，另一轨就绪时自动回退 ---------- */
+function voiceTrack(d, lang) {
+  function ready(u) { return !!u && u.indexOf("{{") === -1; }
+  var zh = d.voiceUrlZh, en = d.voiceUrlEn;
+  /* 向下兼容：新字段皆未填、旧 voiceUrl 已填时，旧轨双语共用 */
+  if (!ready(zh) && !ready(en) && ready(d.voiceUrl)) { zh = d.voiceUrl; en = d.voiceUrl; }
+  var durZh = d.voiceDurationZh || d.voiceDurationHint || "03:45";
+  var durEn = d.voiceDurationEn || d.voiceDurationHint || "03:45";
+  if (lang === "en") {
+    if (ready(en)) return { url: en, dur: durEn, lang: "en", fallback: false };
+    if (ready(zh)) return { url: zh, dur: durZh, lang: "zh", fallback: true };
+    return { url: null, dur: durEn, lang: "en", fallback: false };
+  }
+  if (ready(zh)) return { url: zh, dur: durZh, lang: "zh", fallback: false };
+  if (ready(en)) return { url: en, dur: durEn, lang: "en", fallback: true };
+  return { url: null, dur: durZh, lang: "zh", fallback: false };
+}
+function pauseVoiceUI() {
+  var audio = document.getElementById("voicePlayer");
+  if (!audio) return;
+  if (!audio.paused) audio.pause();
+  try { audio.currentTime = 0; } catch (e) {}
+  var fill = document.getElementById("progressFill");
+  if (fill) fill.style.width = "0%";
+  var icon = document.getElementById("playIcon");
+  if (icon) icon.innerHTML = '<polygon points="4,2 14,8 4,14"></polygon>';
+}
+function syncVoiceTrack(d, toastOnFallback) {
+  var audio = document.getElementById("voicePlayer");
+  if (!audio) return;
+  var vt = voiceTrack(d, LANG);
+  var timeEl = document.getElementById("audioTime");
+  var fill = document.getElementById("progressFill");
+  if (vt.url) {
+    if (audio.getAttribute("src") !== vt.url) { audio.src = vt.url; }
+    try { audio.currentTime = 0; } catch (e) {}
+  } else {
+    audio.removeAttribute("src");
+    try { audio.load(); } catch (e) {}
+  }
+  if (timeEl) timeEl.textContent = "00:00 / " + vt.dur;
+  if (fill) fill.style.width = "0%";
+  applyVoiceLang(d);
+  if (vt.fallback && toastOnFallback) showToast(t("voice_fallback"));
+}
 function applyVoiceLang(d) {
   var label = document.getElementById("voiceLabel");
   if (label) label.textContent = d.brand ? t("voice_label") + " · " + d.brand : t("voice_label");
   var stEl = document.getElementById("audioStatus");
   if (stEl) {
-    var hasAudio = d.voiceUrl && d.voiceUrl.indexOf("{{") === -1;
-    stEl.textContent = hasAudio ? t("voice_ready") : t("voice_pending");
+    var vt = voiceTrack(d, LANG);
+    stEl.textContent = vt.url ? t("voice_ready") : t("voice_pending");
   }
 }
 function applyLanguage() {
@@ -1692,12 +1747,13 @@ function initVoice(d) {
   var rail = document.getElementById("progressRail");
   var speedBtn = document.getElementById("speedBtn");
   var statusEl = document.getElementById("audioStatus");
-  var hasAudio = d.voiceUrl && d.voiceUrl.indexOf("{{") === -1;
+  var _vt = voiceTrack(d, LANG);
+  var hasAudio = !!_vt.url;
 
-  timeEl.textContent = "00:00 / " + (d.voiceDurationHint || "03:45");
+  timeEl.textContent = "00:00 / " + _vt.dur;
 
   if (hasAudio) {
-    audio.src = d.voiceUrl;
+    audio.src = _vt.url;
   }
 
   function setPlayState(playing) {
@@ -1707,10 +1763,12 @@ function initVoice(d) {
   }
 
   playBtn.addEventListener("click", function() {
-    if (!hasAudio) {
+    var vt = voiceTrack(d, LANG);
+    if (!vt.url) {
       statusEl.textContent = t("voice_not_ready");
       return;
     }
+    if (audio.getAttribute("src") !== vt.url) { audio.src = vt.url; }
     if (audio.paused) { audio.play(); setPlayState(true); }
     else { audio.pause(); setPlayState(false); }
   });
@@ -1726,7 +1784,7 @@ function initVoice(d) {
   audio.addEventListener("ended", function() { setPlayState(false); });
 
   rail.addEventListener("click", function(e) {
-    if (!hasAudio || !audio.duration) return;
+    if (!voiceTrack(d, LANG).url || !audio.duration) return;
     var rect = rail.getBoundingClientRect();
     var pct = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
     audio.currentTime = pct * audio.duration;
