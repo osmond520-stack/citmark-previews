@@ -8,11 +8,13 @@
 <!-- Fonts: live site single source (verified 2026-12-01).
      Production: swap the absolute URL below for /assets/fonts/fonts-v2.css (same file).
      No preload: the @font-face srcs are base64 data URIs, so preloading the woff2 files
-     is a redundant ~126 KB download. Chinese font: Microsoft YaHei first
-     (Windows system font, cannot be embedded as a webfont); then PingFang SC /
-     Hiragino Sans GB (Mac); then the Noto Sans SC variable subset @font-face at the
-     top of <style> (287 glyphs, 78,260 B woff2, base64 inline, wght 100-900) for
-     systems without YaHei/PingFang. See chinese-font-methods-20261201.md. -->
+     is a redundant ~126 KB download. Chinese font: Microsoft YaHei leads --f-sans
+     (Chinese-first; Windows system font, cannot be embedded as a webfont); then
+     PingFang SC / Hiragino Sans GB (Mac); then the Noto Sans SC variable subset
+     @font-face at the top of <style> (287 glyphs, 78,260 B woff2, base64 inline,
+     wght 100-900) for systems without YaHei/PingFang. Latin-only brand elements
+     (wordmark, price numerals, EN kicker) keep their own Latin stacks.
+     See chinese-font-methods-20261201.md. -->
 <link rel="stylesheet" href="https://citmark.com/assets/fonts/fonts-v2.css">
 <style>
 /* 中文字体（兜底）：Noto Sans SC 可变子集（本页 287 字，78,260 B woff2，base64 内嵌；字重 100–900 全包）。
@@ -42,11 +44,12 @@
   --dark-ink: #F4F1EA;
   --dark-muted: #C6BFB0;
   --dark-rule: #4A4436;
-  /* Latin first, then Microsoft YaHei, then PingFang/Hiragino, then the Noto Sans SC
-     subset webfont: the browser falls back per character, so Latin/digits render in
-     Plus Jakarta Sans and Chinese in YaHei where installed (Windows), PingFang on Mac,
-     the Noto subset elsewhere. */
-  --f-sans: "Plus Jakarta Sans", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", system-ui, sans-serif;
+  /* Chinese first: Microsoft YaHei leads the body stack, so Chinese text renders in a
+     Chinese font, not as a fallback under a Latin font. Latin/digits inside Chinese
+     text render in YaHei's Latin; Latin-only brand elements (wordmark, price numerals,
+     EN kicker) keep their own Latin stacks. No YaHei on the system -> PingFang on Mac,
+     Noto Sans SC subset elsewhere. */
+  --f-sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Plus Jakarta Sans", system-ui, sans-serif;
   --f-num: "Bricolage Grotesque", "Plus Jakarta Sans", "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --f-serif: "Instrument Serif", Georgia, serif;
@@ -102,6 +105,7 @@ body.is-wechat .wx-only { display: block; }
 /* Wordmark: copied verbatim from live citmark.com — Plus Jakarta Sans 800, 24px,
    orange dot is a literal <i>.</i>, not a graphic. */
 .logo {
+  font-family: "Plus Jakarta Sans", "Microsoft YaHei", "PingFang SC", sans-serif;
   font-weight: 800;
   font-size: 24px;
   letter-spacing: -.035em;
