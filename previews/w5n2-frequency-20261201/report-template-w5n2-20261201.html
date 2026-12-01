@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:,">
+<title>深度诊断报告 · {{BRAND}} — CitMark</title>
+<style>
+:root{
+  --bg:#F4F1EA; --ink:#191613; --muted:#6E6656; --line:#E3DCCB; --card:#fff;
+  --or:#E8590C; --or-soft:#FDEEE3; --green:#2F7D4F; --green-soft:#E7F3EA;
+  --amber:#9A6B00; --amber-soft:#FBF3DC; --grey-soft:#EFECE4; --red:#B3261E;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  font-size:15px;line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:26px;line-height:1.25;margin:6px 0 4px;letter-spacing:-.01em}
+h2{font-size:19px;line-height:1.3;margin:0 0 6px}
+h3{font-size:15px;margin:0 0 6px}
+p{margin:0 0 10px}
+a{color:var(--or)}
+.small{font-size:13px;color:var(--muted)}
+.kicker{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.sample-banner{background:#191613;color:#F4F1EA;border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.5;margin:0 0 14px}
+.sample-banner b{color:#FFB27A}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin:14px 0}
+.card.flush{padding:0;overflow:hidden}
+.card-head{padding:18px 20px 0}
+.card-body{padding:0 20px 20px}
+.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 4px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.stat .n{font-size:26px;font-weight:800;line-height:1.1}
+.stat .l{font-size:12.5px;color:var(--muted);margin-top:2px}
+.hr{border:0;border-top:1px solid var(--line);margin:16px 0}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;line-height:1.6;white-space:nowrap}
+.b-stable{background:var(--green-soft);color:var(--green)}
+.b-occasional{background:var(--amber-soft);color:var(--amber)}
+.b-absent{background:var(--grey-soft);color:var(--muted)}
+.b-mid{background:var(--or-soft);color:var(--or)}
+.tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:2px 7px;color:var(--muted);margin-right:6px}
+details.q{border:1px solid var(--line);border-radius:8px;margin:10px 0;background:#fff}
+details.q summary{cursor:pointer;list-style:none;padding:13px 14px;display:flex;gap:10px;align-items:flex-start}
+details.q summary::-webkit-details-marker{display:none}
+details.q summary .qn{font-weight:700;flex:1;min-width:0}
+details.q summary .qn .qt{font-weight:400;color:var(--muted);font-size:13px;display:block;margin-top:2px}
+details.q .qbody{border-top:1px solid var(--line);padding:6px 14px 14px}
+.tblwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table.rec{width:100%;min-width:560px;border-collapse:collapse;font-size:13px;margin-top:8px}
+table.rec th,table.rec td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+table.rec th{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+table.rec td.ctr,table.rec th.ctr{text-align:center}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;background:#fff;white-space:nowrap}
+.chip b{font-weight:800}
+.rank{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank:last-child{border-bottom:0}
+.rank .rnum{font-size:22px;font-weight:800;color:var(--or);line-height:1.1;min-width:28px}
+.action-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.action{border:1px solid var(--line);border-radius:8px;padding:14px}
+.action h3{margin-bottom:4px}
+.audio-box{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;margin-top:10px}
+audio{width:100%;margin-top:8px}
+ol.fix{margin:10px 0 0;padding-left:20px}
+ol.fix li{margin:0 0 12px}
+ol.fix li b{display:block}
+.compare{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+.compare th,.compare td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.compare th:first-child,.compare td:first-child{width:34%}
+.compare thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.btn{display:inline-block;text-align:center;text-decoration:none;font-weight:700;font-size:15px;border-radius:999px;padding:13px 22px;min-height:48px;line-height:1.3;border:1.5px solid var(--ink);cursor:pointer}
+.btn-primary{background:var(--or);border-color:var(--or);color:#fff}
+.btn-secondary{background:#fff;color:var(--ink)}
+.btn .sub{display:block;font-size:12.5px;font-weight:400;opacity:.85}
+.voucher{background:var(--bg);border:1px dashed var(--muted);border-radius:8px;padding:12px 14px;margin-top:14px;font-size:14px}
+.voucher code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:800;font-size:15px;letter-spacing:.04em}
+.refund{border-left:3px solid var(--or);background:var(--or-soft);border-radius:0 8px 8px 0;padding:12px 14px;margin-top:14px;font-size:14px}
+.wx-only{display:none}
+body.is-wechat .wx-only{display:block}
+.wx-box{background:#07C160;color:#fff;border-radius:8px;padding:13px 14px;margin-top:12px;font-size:14px;line-height:1.55}
+.wx-box .btn{background:#fff;color:#111;border-color:#fff;margin-top:10px}
+.foot{font-size:12.5px;color:var(--muted);margin-top:18px}
+@media (max-width:560px){
+  h1{font-size:22px}
+  .wrap{padding:12px 12px 40px}
+  .card{padding:16px}
+  .card-head{padding:14px 16px 0}
+  .card-body{padding:0 16px 16px}
+  .statgrid{grid-template-columns:1fr 1fr}
+  .action-grid{grid-template-columns:1fr}
+  .btn{width:100%}
+  .stat .n{font-size:22px}
+}
+@media print{
+  body{background:#fff}
+  .sample-banner{border:1px solid #000}
+  .card{break-inside:avoid}
+  .btn{border:1.5px solid #000}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="sample-banner">SAMPLE · 模板示例 — 本页为报告模板的结构示例，所填品牌、数据与链接均为占位示例，<b>不是真实实测结果</b>。正式交付时由实测数据替换。</div>
+
+  <div class="wx-only wx-box" id="wxTopBox">你正在微信内打开本页。付款请点右上角 ···，选「在浏览器打开」再付款；也可以先复制结账链接，到浏览器打开。
+    <br><button class="btn btn-secondary" type="button" data-copy-link="quarterly">复制结账链接</button>
+  </div>
+
+  <header>
+    <div class="kicker">CitMark · 深度诊断报告</div>
+    <h1 id="reportTitle">深度诊断报告</h1>
+    <p class="small" id="reportMeta"></p>
+    <p class="small">交付：通常 3 个工作日内交付。本次交付不含 1 对 1 讲读与 1 对 1 咨询。</p>
+  </header>
+
+  <!-- 0 · 结论先行 -->
+  <section class="card" id="sec-conclusion">
+    <div class="kicker">结论摘要 · 先看这里</div>
+    <h2>一页结论</h2>
+    <div class="statgrid" id="conclusionStats"></div>
+    <div id="conclusionBody"></div>
+  </section>
+
+  <!-- 1 · 225 条实测底稿 -->
+  <section class="card" id="sec-records">
+    <div class="kicker">交付 1 · 225 条原始实测底稿</div>
+    <h2>15 题 × 5 引擎 × 3 轮</h2>
+    <p class="small">锁定 US / English。每题连抓 3 次（错开时段防缓存命中），带 3 轮推荐稳定性标记：3/3 稳定上榜、1/3 偶发蹭到、0/3 缺席。点开每题查看 15 条原始记录（3 轮 × 5 引擎），共 225 次实测次数。</p>
+    <div id="questionList"></div>
+  </section>
+
+  <!-- 2 · 词份额与截胡榜 -->
+  <section class="card" id="sec-share">
+    <div class="kicker">交付 2 · 高购买意图词份额 &amp; 竞品截胡榜</div>
+    <h2>谁在抢你的核心下单词</h2>
+    <div id="shareBody"></div>
+  </section>
+</div>
+  <!-- 3 · Top 3 信源 + 四类动作卡 -->
+  <section class="card" id="sec-sources">
+    <div class="kicker">交付 3 · Top 3 高频信源域名预览 + 四类动作卡</div>
+    <h2>AI 在引用谁，你就该去哪里</h2>
+    <p class="small">以下为出现频率最高的 3 个信源域名预览。完整 URL 导出为 $99 / $249 增长版权益，本次快照仅展示 Top 3 预览。</p>
+    <div id="sourceTop3"></div>
+    <div class="action-grid" id="actionCards"></div>
+  </section>
+
+  <!-- 4 · 语音精讲 -->
+  <section class="card" id="sec-voice">
+    <div class="kicker">交付 4 · 3–5 分钟中文 AI 语音精讲</div>
+    <h2>听三分钟，知道先改哪一处</h2>
+    <p>语音只讲清三件事：最大流量缺口在哪、头号竞品靠什么页面抢位、本周最先改哪一处。方便直接转发给运营执行。</p>
+    <div class="audio-box">
+      <div class="small" id="voiceMeta"></div>
+      <audio id="voicePlayer" controls preload="none"></audio>
+      <div class="small" style="margin-top:8px">语音文件由 TTS 合成后填入（模板占位：{{VOICE_URL}}；占位未填时不发起请求）。</div>
+    </div>
+  </section>
+
+  <!-- 5 · 本周 3 步修复清单 -->
+  <section class="card" id="sec-fixes">
+    <div class="kicker">交付 5 · 本周 3 步修复清单</div>
+    <h2>按投入产出比排序，先做第 1 步</h2>
+    <ol class="fix" id="fixList"></ol>
+    <hr class="hr">
+    <p class="small">改完后升级增长版，做定点复测对比，看 Perplexity 与 Google AIO 是否收录了你的新页面。</p>
+  </section>
+
+  <!-- 6 · 内嵌转化页 -->
+  <section class="card" id="sec-convert">
+    <div class="kicker">升级 · 让缺口不再被竞品拿走</div>
+    <h2>下一步：盯住它，直到份额回来</h2>
+    <p id="gapHook" style="font-size:16px;font-weight:600"></p>
+
+    <table class="compare" id="compareTable">
+      <thead><tr><th>对比</th><th>本次 $29 单次快照</th><th>升级 $99 / $249 增长版</th></tr></thead>
+      <tbody>
+        <tr><td>监测频率</td><td>单次快照</td><td>自由配频（周跑 / 核心词日跑 / 按需复测，共享月度 runs 池）</td></tr>
+        <tr><td>信源链接</td><td>仅 Top 3 域名预览</td><td id="compareUrls">解锁全部原文 URL</td></tr>
+        <tr><td>英文改稿</td><td>—</td><td>每月 2–3 段英文改稿</td></tr>
+        <tr><td>语音</td><td>本次 3–5 分钟精讲 1 次</td><td>月度语音</td></tr>
+        <tr><td>改后验证</td><td>—</td><td>改后定点复测对比</td></tr>
+        <tr><td>DeepSeek 对照</td><td>—</td><td>$99 解锁</td></tr>
+      </tbody>
+    </table>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" id="ctaQuarterly" href="{{CHECKOUT_URL_QUARTERLY}}">抵扣 $29，实付 $220 开通 90 天季付<span class="sub">推荐 · 支持支付宝 · 折 $83/月</span></a>
+      <a class="btn btn-secondary" id="ctaMonthly" href="{{CHECKOUT_URL_MONTHLY}}">抵扣 $29，实付 $70 开通 $99 月付<span class="sub">月付 · 随时可退订</span></a>
+    </div>
+
+    <div class="voucher" id="voucherBox"></div>
+
+    <div class="wx-only wx-box" id="wxConvertBox">微信内无法直接完成付款：请点右上角 ···，选「在浏览器打开」再付款；也可以先复制结账链接，到浏览器打开。
+      <br><button class="btn btn-secondary" type="button" data-copy-link="quarterly">复制结账链接</button>
+    </div>
+
+    <div class="refund" id="refundBox">若 15 道高意图买主词实测后，未发现任何品牌缺席、竞品抢位或可落地的信源/页面修复机会，全额退款。</div>
+
+    <p class="small" style="margin-top:14px">常态价 $29。早鸟活动仅用「原价 $29，优惠码立减 $9（实付 $20）」，不改官网标价。</p>
+  </section>
+
+  <p class="foot" id="reportFoot"></p>
+
+</div>
+<script>
+"use strict";
+/* 模板数据：正式交付时由实测数据替换整个 REPORT_DATA 对象。
+   以下为占位示例（SAMPLE），品牌 / 数据 / 链接均为示例，非真实实测结果。 */
+var REPORT_DATA = {
+  brand: "SampleBrand",
+  brandNote: "示例品牌",
+  category: "outdoor gear",
+  product: "SampleBrand",
+  toolCategory: "project management software",
+  competitor: "Rival A",
+  coreFeature: "waterproof shell",
+  scenario: "weekend hiking trips",
+  teamScenario: "remote product teams",
+  pricePoint: "100",
+  pool: "consumer",
+  date: "2026-11-29（示例）",
+  voucherCode: "SAMPLE-29-2026",
+  voucherAmount: 29,
+  checkoutQuarterly: "{{CHECKOUT_URL_QUARTERLY}}",
+  checkoutMonthly: "{{CHECKOUT_URL_MONTHLY}}",
+  voiceUrl: "{{VOICE_URL}}",
+  engines: ["ChatGPT", "Gemini", "Google AIO", "Perplexity", "AI Mode"],
+  /* 引用域名按引擎分配（示例域名 example.com 系保留域名，非真实引用） */
+  citationDomain: {
+    "ChatGPT": "review-example.com",
+    "Gemini": "guide-example.com",
+    "Google AIO": "forum-example.com",
+    "Perplexity": "compare-example.com",
+    "AI Mode": "blog-example.com"
+  },
+  /* 每题：poolIdx（题库序号），rounds（3 轮 × 5 引擎，1=品牌上榜，0=未上榜），
+     comp（该题稳居前排的竞品及其 3/3 引擎数） */
+  questions: [
+    {poolIdx:0,  rounds:["11100","11100","10100"], comp:{name:"Rival A", stable:2}},
+    {poolIdx:1,  rounds:["10100","00100","10100"], comp:{name:"Rival B", stable:0}},
+    {poolIdx:2,  rounds:["00000","00000","00000"], comp:{name:"Rival A", stable:3}},
+    {poolIdx:3,  rounds:["11000","11000","10000"], comp:{name:"Rival A", stable:1}},
+    {poolIdx:4,  rounds:["00100","00000","00100"], comp:{name:"Rival C", stable:0}},
+    {poolIdx:5,  rounds:["00000","00000","00000"], comp:{name:"Rival A", stable:2}},
+    {poolIdx:6,  rounds:["10010","10000","00010"], comp:{name:"Rival B", stable:1}},
+    {poolIdx:7,  rounds:["01001","01000","00001"], comp:{name:"Rival A", stable:0}},
+    {poolIdx:8,  rounds:["00000","00000","00000"], comp:{name:"Rival C", stable:1}},
+    {poolIdx:9,  rounds:["10101","00101","10100"], comp:{name:"Rival B", stable:0}},
+    {poolIdx:10, rounds:["11010","01010","11000"], comp:{name:"Rival A", stable:2}},
+    {poolIdx:11, rounds:["00000","00000","00000"], comp:{name:"Rival B", stable:1}},
+    {poolIdx:12, rounds:["10000","10000","10000"], comp:{name:"Rival A", stable:0}},
+    {poolIdx:13, rounds:["01100","00100","01000"], comp:{name:"Rival C", stable:0}},
+    {poolIdx:14, rounds:["00010","00000","00010"], comp:{name:"Rival A", stable:1}}
+  ],
+  actionCards: [
+    {channel:"第三方评测 / 导购榜（Best of / Review）", action:"联系作者寄样评测，或争取列入对比清单。", source:"review-example.com"},
+    {channel:"Reddit 真实讨论帖", action:"安排真实英文账号客观答疑、补充场景说明（忌硬广）。", source:"forum-example.com"},
+    {channel:"竞品官网 FAQ / 参数页", action:"对标补齐自家独立站结构化对比表与参数 FAQ。", source:"compare-example.com"},
+    {channel:"垂直媒体 / 行业社区", action:"按对应渠道规则做口碑种草。", source:"guide-example.com"}
+  ],
+  fixes: [
+    {title:"补齐官网结构化对比表与参数 FAQ", body:"对标头号竞品的 FAQ 页，一次改动、多引擎受益，瞄准 Perplexity 与 Google AIO 的快收录。"},
+    {title:"在 Reddit 相关讨论帖用真实英文账号客观答疑", body:"补充场景说明，把已有的使用口碑变成可被 AI 引用的信源。"},
+    {title:"联系第三方评测作者寄样评测，争取列入 Best of 对比清单", body:"抢回选型对比类题目的上榜位置，堵住竞品截胡最凶的一类词。"}
+  ]
+};
+
+/* 15 道标准买主提问池：consumer 取自 $29 单版 §6 原文；
+   saas 按定稿 SaaS 模式派生（定稿给出 4 类关键问法与品类替换规则，其余按同一 5+5+5 结构对齐）。 */
+var POOLS = {
+  consumer: [
+    "Best {Category} brands to consider right now and why",
+    "Top {Category} alternatives to {Competitor} for everyday use",
+    "{Brand Name} vs {Competitor}: which one is better for most buyers?",
+    "Most reliable {Category} brands based on real user reviews",
+    "Pros and cons of {Brand Name} {Category} according to customers",
+    "Best {Category} for {Specific Scenario}",
+    "Best {Category} with {Core Feature}",
+    "What is the best {Category} for beginners who want something simple to set up?",
+    "Best {Category} for long-term durability and easy maintenance",
+    "Best compact / lightweight {Category} options available",
+    "Is {Brand Name} {Category} worth buying in 2026?",
+    "Where should I buy {Brand Name} {Category} — official site, Amazon, or authorized retailers?",
+    "Best value {Category} under ${Price Point} without sacrificing quality",
+    "What should I check before buying a {Category} online?",
+    "Which {Category} is best for gifting or first-time buyers looking for a safe pick?"
+  ],
+  saas: [
+    "Best {Tool Category} alternatives to {Competitor}",
+    "{Product} vs {Competitor} pricing and features",
+    "Top {Tool Category} tools for {Team/Workflow Scenario}",
+    "Most reliable {Tool Category} based on real user reviews",
+    "Pros and cons of {Product} {Tool Category} according to customers",
+    "Best {Tool Category} for {Team/Workflow Scenario}",
+    "Best {Tool Category} with {Core Feature}",
+    "What is the best {Tool Category} for small teams who want something simple to set up?",
+    "Best {Tool Category} for long-term use and easy maintenance",
+    "Best lightweight {Tool Category} options available",
+    "Is {Product} worth paying for in 2026?",
+    "Where should I buy {Product} — official site or authorized resellers?",
+    "Best value {Tool Category} under ${Price Point} without sacrificing quality",
+    "What should I check before buying a {Tool Category} online?",
+    "Which {Tool Category} is best for teams looking for a safe first pick?"
+  ]
+};
+var CAT_NAMES = ["选型对比", "场景推荐", "购买决策"];
+var CAT_OF = [0,0,0,0,0,1,1,1,1,1,2,2,2,2,2];
+
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function fillTpl(t, d){
+  return t.replace("{Brand Name}", d.brand).replace("{Product}", d.product)
+    .replace("{Category}", d.category).replace("{Tool Category}", d.toolCategory)
+    .replace("{Competitor}", d.competitor).replace("{Core Feature}", d.coreFeature)
+    .replace("{Specific Scenario}", d.scenario).replace("{Team/Workflow Scenario}", d.teamScenario)
+    .replace("{Price Point}", d.pricePoint);
+}
+function qText(q, d){ return fillTpl(POOLS[d.pool][q.poolIdx], d); }
+function mentions(q){ /* 每引擎 3 轮上榜次数 */
+  var out = [0,0,0,0,0];
+  q.rounds.forEach(function(r){ for (var i=0;i<5;i++){ if (r.charAt(i)==="1") out[i]++; } });
+  return out;
+}
+function totalMentions(q){ return q.rounds.join("").split("1").length - 1; }
+function isAbsent(q){ return totalMentions(q) === 0; }
+function badgeFor(k){
+  if (k===3) return '<span class="badge b-stable">3/3 稳定上榜</span>';
+  if (k===2) return '<span class="badge b-mid">2/3</span>';
+  if (k===1) return '<span class="badge b-occasional">1/3 偶发蹭到</span>';
+  return '<span class="badge b-absent">0/3 缺席</span>';
+}
+function computeStats(d){
+  var absent = 0, absentByCat = [0,0,0], links = 0, topStable = 0;
+  var compCount = {}, domainCount = {};
+  d.questions.forEach(function(q, qi){
+    if (isAbsent(q)) { absent++; absentByCat[CAT_OF[qi]]++; }
+    links += totalMentions(q);
+    if (q.comp.name === d.competitor && q.comp.stable >= 1) topStable++;
+    if (q.comp.stable >= 1) compCount[q.comp.name] = (compCount[q.comp.name]||0) + 1;
+    var m = mentions(q);
+    m.forEach(function(k, ei){ if (k>0) { var dom = d.citationDomain[d.engines[ei]]; domainCount[dom]=(domainCount[dom]||0)+k; } });
+  });
+  var topComps = Object.keys(compCount).map(function(n){ return {name:n, n:compCount[n]}; })
+    .sort(function(a,b){ return b.n-a.n; }).slice(0,3);
+  var topDomains = Object.keys(domainCount).map(function(n){ return {name:n, n:domainCount[n]}; })
+    .sort(function(a,b){ return b.n-a.n; }).slice(0,3);
+  return {absent:absent, absentByCat:absentByCat, links:links, topStable:topStable,
+    topComps:topComps, topDomains:topDomains};
+}
+
+function renderMeta(d){
+  document.getElementById("reportTitle").textContent = "深度诊断报告 · " + d.brand;
+  document.getElementById("reportMeta").textContent =
+    "品牌 " + d.brand + "（" + d.brandNote + "）· 品类 " + d.category +
+    " · 15 题 × 5 引擎 × 3 轮 ＝ 225 次实测 · US / English · 报告日期 " + d.date;
+  document.getElementById("reportFoot").textContent =
+    "CitMark 深度诊断 · 225 次实测 · 通常 3 个工作日内交付 · 退款承诺见转化区。报告基于 AI 引擎公开回答整理，仅供参考。";
+}
+function renderConclusion(d, st){
+  var stats = document.getElementById("conclusionStats");
+  stats.innerHTML =
+    '<div class="stat"><div class="n">' + st.absent + ' / 15 题</div><div class="l">品牌完全缺席</div></div>' +
+    '<div class="stat"><div class="n">' + st.topStable + ' / 15 题</div><div class="l">' + esc(d.competitor) + ' 稳居前排</div></div>' +
+    '<div class="stat"><div class="n">' + st.links + ' 条</div><div class="l">直接影响 AI 推荐的外部信源链接</div></div>';
+  var body = document.getElementById("conclusionBody");
+  body.innerHTML =
+    "<p><b>最大流量缺口：</b>" + d.brand + " 在 " + st.absent + " 题完全缺席（选型对比 " + st.absentByCat[0] +
+    " 题、场景推荐 " + st.absentByCat[1] + " 题、购买决策 " + st.absentByCat[2] + " 题）。</p>" +
+    "<p><b>头号竞品靠什么抢位：</b>" + esc(d.competitor) + " 在 " + st.topStable +
+    " 题稳居前排，主要靠官网对比页与第三方评测榜抢位。</p>" +
+    "<p><b>本周最先改哪一处：</b>官网结构化对比表与参数 FAQ（修复清单第 1 步），瞄准 Perplexity 与 Google AIO 的快收录。</p>";
+}
+function renderQuestions(d){
+  var host = document.getElementById("questionList");
+  var html = "";
+  d.questions.forEach(function(q, qi){
+    var text = qText(q, d);
+    var m = mentions(q);
+    var chips = d.engines.map(function(e, ei){
+      return '<span class="chip"><b>' + esc(e) + '</b> ' + m[ei] + '/3</span>';
+    }).join("");
+    var rows = "";
+    q.rounds.forEach(function(r, ri){
+      d.engines.forEach(function(e, ei){
+        var hit = r.charAt(ei) === "1";
+        rows += "<tr><td class=\"ctr\">第 " + (ri+1) + " 轮</td><td>" + esc(e) + "</td>" +
+          "<td class=\"ctr\">" + (hit ? "上榜" : "未上榜") + "</td>" +
+          "<td class=\"ctr\">" + badgeFor(m[ei]) + "</td>" +
+          "<td>" + (hit ? esc(d.citationDomain[e]) : "—") + "</td></tr>";
+      });
+    });
+    html += '<details class="q"><summary><span class="qn">Q' + (qi+1) + ' · ' + esc(text) +
+      '<span class="qt">' + CAT_NAMES[CAT_OF[qi]] + ' · 品牌上榜 ' + totalMentions(q) + '/15 次' +
+      (isAbsent(q) ? ' · 完全缺席' : '') + '</span></span>' +
+      '<span class="tag">' + CAT_NAMES[CAT_OF[qi]] + '</span></summary>' +
+      '<div class="qbody"><div class="chips">' + chips + '</div>' +
+      '<div class="tblwrap"><table class="rec"><thead><tr><th class="ctr">轮次</th><th>引擎</th><th class="ctr">品牌是否上榜</th><th class="ctr">3 轮稳定性</th><th>引用域名</th></tr></thead>' +
+      '<tbody>' + rows + '</tbody></table></div></div></details>';
+  });
+  host.innerHTML = html;
+}
+function renderShare(d, st){
+  var host = document.getElementById("shareBody");
+  var html = "";
+  CAT_NAMES.forEach(function(cat, ci){
+    var rows = "";
+    var found = false;
+    d.questions.forEach(function(q, qi){
+      if (CAT_OF[qi] !== ci) return;
+      if (q.comp.stable >= 1) {
+        found = true;
+        rows += "<tr><td>Q" + (qi+1) + "</td><td>" + esc(q.comp.name) + "</td><td class=\"ctr\">" +
+          q.comp.stable + " 个引擎 3/3</td></tr>";
+      }
+    });
+    html += "<h3>" + cat + "</h3>" + (found
+      ? '<div class="tblwrap"><table class="rec" style="min-width:0"><thead><tr><th>题目</th><th>截胡竞品</th><th class="ctr">稳居程度</th></tr></thead><tbody>' + rows + "</tbody></table></div>"
+      : '<p class="small">本类题目无竞品稳居前排。</p>');
+  });
+  html += "<hr class=\"hr\"><h3>截胡最多的 3 个竞品</h3>";
+  st.topComps.forEach(function(c, i){
+    html += '<div class="rank"><div class="rnum">' + (i+1) + '</div><div><b>' + esc(c.name) +
+      '</b><div class="small">在 ' + c.n + ' 题稳居前排</div></div></div>';
+  });
+  host.innerHTML = html;
+}
+function renderSources(d, st){
+  var host = document.getElementById("sourceTop3");
+  var html = "";
+  st.topDomains.forEach(function(dom, i){
+    html += '<div class="rank"><div class="rnum">' + (i+1) + '</div><div><b>' + esc(dom.name) +
+      '</b><div class="small">被引用 ' + dom.n + ' 次 · 域名预览（完整 URL 导出为 $99 / $249 增长版权益）</div></div></div>';
+  });
+  host.innerHTML = html;
+  var cards = document.getElementById("actionCards");
+  cards.innerHTML = d.actionCards.map(function(c){
+    return '<div class="action"><h3>' + esc(c.channel) + '</h3><p>' + esc(c.action) + '</p>' +
+      '<p class="small">相关信源示例：' + esc(c.source) + '</p></div>';
+  }).join("");
+}
+function renderVoice(d){
+  document.getElementById("voiceMeta").textContent =
+    "中文 AI 语音精讲 · 3–5 分钟 · 品牌 " + d.brand + " · 口播稿按三点展开：最大缺口、头号竞品抢位方式、本周最先改的一处。";
+  document.getElementById("voicePlayer").src =
+    (d.voiceUrl && d.voiceUrl.indexOf("{{") === -1) ? d.voiceUrl : "";
+}
+function renderFixes(d){
+  document.getElementById("fixList").innerHTML = d.fixes.map(function(f){
+    return "<li><b>" + esc(f.title) + "</b>" + esc(f.body) + "</li>";
+  }).join("");
+}
+function renderConvert(d, st){
+  document.getElementById("gapHook").textContent =
+    "本次 15 题 × 3 轮实测中，" + d.brand + " 在 " + st.absent + " 题完全缺席，" +
+    d.competitor + " 在 " + st.topStable + " 题稳居前排，共抓到 " + st.links +
+    " 条直接影响 AI 推荐的外部信源链接。";
+  document.getElementById("compareUrls").textContent = "解锁全部 " + st.links + " 条原文 URL";
+  document.getElementById("ctaQuarterly").href = d.checkoutQuarterly;
+  document.getElementById("ctaMonthly").href = d.checkoutMonthly;
+  var q = 249 - d.voucherAmount, m = 99 - d.voucherAmount;
+  document.getElementById("ctaQuarterly").innerHTML =
+    "抵扣 $" + d.voucherAmount + "，实付 $" + q + " 开通 90 天季付" +
+    '<span class="sub">推荐 · 支持支付宝 · 折 $83/月</span>';
+  document.getElementById("ctaMonthly").innerHTML =
+    "抵扣 $" + d.voucherAmount + "，实付 $" + m + " 开通 $99 月付" +
+    '<span class="sub">月付 · 随时可退订</span>';
+  document.getElementById("voucherBox").innerHTML =
+    "你的专属抵扣码：<code>" + esc(d.voucherCode) + "</code>（示例码）<br>" +
+    "抵扣 $" + d.voucherAmount + "，30 天内有效，限用 1 次，仅限抵扣 $99 增长月付或 $249 增长季付，" +
+    "<b>严禁抵扣 $49 监测版</b>。余额不退不结转。每单只能用一个码。";
+}
+function copyText(text, btn){
+  function done(ok){
+    if (!btn) return;
+    var orig = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", orig);
+    btn.textContent = ok ? "已复制，到浏览器打开" : "复制失败，请长按链接复制";
+    setTimeout(function(){ btn.textContent = orig; }, 2500);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function(){ done(true); }, function(){ fallback(); });
+  } else { fallback(); }
+  function fallback(){
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta); done(ok);
+    } catch (e) { done(false); }
+  }
+}
+function init(){
+  var d = REPORT_DATA;
+  var st = computeStats(d);
+  window.__reportStats = st;
+  renderMeta(d);
+  renderConclusion(d, st);
+  renderQuestions(d);
+  renderShare(d, st);
+  renderSources(d, st);
+  renderVoice(d);
+  renderFixes(d);
+  renderConvert(d, st);
+  if (/MicroMessenger/i.test(navigator.userAgent)) {
+    document.body.classList.add("is-wechat");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-copy-link]"), function(btn){
+    btn.addEventListener("click", function(){
+      var which = btn.getAttribute("data-copy-link");
+      copyText(which === "monthly" ? d.checkoutMonthly : d.checkoutQuarterly, btn);
+    });
+  });
+}
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", init);
+} else { init(); }
+</script>
+</body>
+</html>
