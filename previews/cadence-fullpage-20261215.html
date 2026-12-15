@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brand settings — full page mockup</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; background:#FAF9F6; color:#1C1B1A; }
+  .topbar { background:#fff; border-bottom:1px solid #E8E3DA; padding:12px 28px; display:flex; justify-content:space-between; align-items:center; }
+  .wordmark { font-size:19px; font-weight:800; letter-spacing:-.01em; }
+  .wordmark i { color:#E8541E; font-style:normal; }
+  .pill { font-size:13px; font-weight:650; background:#F4F1EA; border-radius:99px; padding:6px 14px; }
+  .pill b { color:#C2410C; }
+  .page { display:flex; max-width:1180px; margin:0 auto; padding:26px 24px 44px; gap:28px; }
+  .nav { width:200px; flex:none; padding-top:6px; }
+  .nav h4 { font-size:11px; letter-spacing:.08em; color:#8A8580; text-transform:uppercase; margin-bottom:10px; }
+  .nav a { display:block; padding:7px 10px; font-size:14px; color:#55524E; border-radius:8px; text-decoration:none; margin-bottom:2px; }
+  .nav a.active { background:#F1EDE6; color:#1C1B1A; font-weight:600; }
+  .main { flex:1; min-width:0; }
+  /* status strip */
+  .strip { display:flex; gap:10px; margin-bottom:16px; }
+  .stat { flex:1; background:#fff; border:1px solid #E8E3DA; border-radius:12px; padding:12px 16px; }
+  .stat .k { font-size:11.5px; letter-spacing:.05em; text-transform:uppercase; color:#8A8580; }
+  .stat .v { font-size:16.5px; font-weight:700; margin-top:3px; }
+  .stat .v span { color:#C2410C; }
+  .stat .s { font-size:12.5px; color:#9A958C; margin-top:1px; }
+  .card { background:#fff; border:1px solid #E8E3DA; border-radius:14px; padding:20px 22px; margin-bottom:16px; }
+  .card h3 { font-size:16px; font-weight:700; }
+  .card .sub { font-size:13px; color:#8A8580; margin-top:2px; }
+  .card-head { display:flex; justify-content:space-between; align-items:flex-start; }
+  .fields { display:flex; gap:12px; margin-top:14px; }
+  .field { flex:1; }
+  .field label { font-size:12.5px; font-weight:600; color:#55524E; display:block; margin-bottom:5px; }
+  .input { border:1.5px solid #E8E3DA; border-radius:9px; padding:9px 12px; font-size:14.5px; background:#fff; }
+  .rivals { margin-top:16px; }
+  .rivals label { font-size:12.5px; font-weight:600; color:#55524E; display:block; margin-bottom:7px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+  .rchip { background:#F4F1EA; border-radius:99px; padding:6px 8px 6px 13px; font-size:13.5px; font-weight:600; display:flex; gap:7px; align-items:center; }
+  .rchip .x { color:#9A958C; font-weight:700; }
+  .addchip { border:1.5px dashed #D8D2C6; border-radius:99px; padding:6px 13px; font-size:13.5px; color:#8A8580; }
+  .count { font-size:12.5px; color:#9A958C; margin-left:4px; }
+  .engines { display:flex; flex-wrap:wrap; gap:8px; margin-top:13px; }
+  .eng { border:1.5px solid #E8E3DA; border-radius:99px; padding:6px 13px; font-size:13.5px; font-weight:600; }
+  .eng.on { border-color:#E8541E; color:#C2410C; background:#FFF7F2; }
+  .eng.off { color:#9A958C; }
+  /* schedule card */
+  .sched { border-color:#E8541E; border-width:1.5px; box-shadow:0 2px 14px rgba(232,84,30,.07); }
+  .group-label { font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#8A8580; margin:22px 0 6px; }
+  .slider { position:relative; margin:34px 12px 0; }
+  .track { position:absolute; left:0; right:0; top:10px; height:4px; border-radius:99px; background:linear-gradient(to right,#E8541E 0%,#E8541E 12%,#EDE8DF 12%,#EDE8DF 100%); }
+  .stops { display:flex; justify-content:space-between; position:relative; }
+  .stop { width:33.33%; text-align:center; }
+  .stop .dot { width:20px; height:20px; border-radius:50%; background:#fff; border:3px solid #CFC9BD; margin:0 auto; position:relative; z-index:1; }
+  .stop.sel .dot { width:24px; height:24px; margin-top:-2px; border:5px solid #E8541E; background:#fff; }
+  .stop .name { margin-top:12px; font-size:16px; font-weight:600; color:#55524E; }
+  .stop .per { font-size:12.5px; color:#9A958C; margin-top:2px; }
+  .stop.sel .name { color:#E8541E; font-weight:750; }
+  .stop.sel .per { color:#C2410C; }
+  .detail { margin-top:26px; border-top:1px solid #F0EBE2; padding-top:18px; display:flex; justify-content:space-between; gap:20px; }
+  .detail .headline { font-size:21px; font-weight:750; display:flex; align-items:center; gap:10px; }
+  .chip { font-size:11px; font-weight:700; color:#C2410C; background:#FDEBDD; border-radius:99px; padding:2px 8px; }
+  .detail .about { font-size:13.5px; color:#55524E; margin-top:6px; line-height:1.55; max-width:520px; }
+  .days { display:flex; gap:6px; margin-top:12px; }
+  .day { width:34px; height:34px; border-radius:50%; border:1.5px solid #E8E3DA; display:flex; align-items:center; justify-content:center; font-size:12.5px; font-weight:650; color:#55524E; }
+  .day.sel { background:#E8541E; border-color:#E8541E; color:#fff; }
+  .detail .right { text-align:right; flex:none; }
+  .detail .next { font-size:15px; font-weight:700; }
+  .detail .next span { color:#C2410C; }
+  .detail .unit { font-size:12.5px; color:#9A958C; margin-top:4px; }
+  .timepick { display:inline-block; margin-top:10px; border:1.5px solid #E8E3DA; border-radius:9px; padding:6px 12px; font-size:14px; font-weight:600; background:#fff; }
+  .foot { display:flex; justify-content:space-between; align-items:center; margin-top:18px; }
+  .fine { font-size:12.5px; color:#9A958C; }
+  .pause { font-size:13px; color:#8A8580; text-decoration:underline; margin-right:16px; }
+  .btn { border:1.5px solid #1C1B1A; background:#fff; color:#1C1B1A; font-size:14.5px; font-weight:650; padding:10px 20px; border-radius:99px; cursor:pointer; }
+  .btn .arr { color:#E8541E; font-weight:800; }
+  .save-sm { border:1.5px solid #1C1B1A; background:#fff; font-size:13.5px; font-weight:650; padding:8px 16px; border-radius:99px; }
+  .save-sm .arr { color:#E8541E; font-weight:800; }
+  .danger { opacity:.75; }
+  .danger h3 { color:#B3372B; font-size:15px; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="wordmark">CitMark<i>.</i></div>
+  <div class="pill"><b>23,555</b> runs available</div>
+</div>
+<div class="page">
+  <aside class="nav">
+    <h4>Settings</h4>
+    <a href="#">Overview</a>
+    <a href="#" class="active">Brand &amp; Rivals</a>
+    <a href="#">AI Engines</a>
+    <a href="#">Account &amp; Alerts</a>
+    <a href="#">Billing &amp; Runs</a>
+  </aside>
+  <main class="main">
+    <!-- status strip -->
+    <div class="strip">
+      <div class="stat"><div class="k">Brand</div><div class="v">CitMark</div><div class="s">citmark.com · SaaS &amp; Software</div></div>
+      <div class="stat"><div class="k">Last snapshot</div><div class="v">Dec 3</div><div class="s">225 runs · 5 engines</div></div>
+      <div class="stat"><div class="k">Next snapshot</div><div class="v"><span>Mon, Dec 21</span></div><div class="s">Weekly · 09:00</div></div>
+      <div class="stat"><div class="k">Runs balance</div><div class="v">23,555</div><div class="s">Team plan · shared pool</div></div>
+    </div>
+
+    <!-- brand & rivals -->
+    <section class="card">
+      <div class="card-head">
+        <div><h3>Brand &amp; Rivals</h3><div class="sub">The brand you track and who it is measured against.</div></div>
+        <button class="save-sm">Save <span class="arr">→</span></button>
+      </div>
+      <div class="fields">
+        <div class="field"><label>Brand name</label><div class="input">CitMark</div></div>
+        <div class="field"><label>Domain</label><div class="input">citmark.com</div></div>
+        <div class="field"><label>Category</label><div class="input">SaaS &amp; Software ▾</div></div>
+      </div>
+      <div class="rivals">
+        <label>Rivals in every snapshot</label>
+        <div class="chips">
+          <span class="rchip">Peec AI <span class="x">×</span></span>
+          <span class="rchip">Otterly <span class="x">×</span></span>
+          <span class="rchip">CitePulse <span class="x">×</span></span>
+          <span class="rchip">Writesonic <span class="x">×</span></span>
+          <span class="rchip">Scrunch <span class="x">×</span></span>
+          <span class="addchip">+ Add rival</span>
+          <span class="count">5 of 8</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- engines -->
+    <section class="card">
+      <h3>AI Engines</h3>
+      <div class="sub">Every snapshot asks the same five engines, three rounds each.</div>
+      <div class="engines">
+        <span class="eng on">ChatGPT</span>
+        <span class="eng on">Gemini</span>
+        <span class="eng on">Google AI</span>
+        <span class="eng on">Perplexity</span>
+        <span class="eng on">DeepSeek</span>
+        <span class="eng off">Claude Haiku · 8× · off</span>
+      </div>
+    </section>
+
+    <!-- schedule -->
+    <section class="card sched">
+      <h3>Snapshot Schedule</h3>
+      <div class="sub">Automatic snapshots for this brand · you can still run manually anytime</div>
+
+      <div class="group-label">Snapshot frequency</div>
+      <div class="slider">
+        <div class="track"></div>
+        <div class="stops">
+          <div class="stop sel">
+            <div class="dot"></div>
+            <div class="name">Weekly</div>
+            <div class="per">4–5 / month</div>
+          </div>
+          <div class="stop">
+            <div class="dot"></div>
+            <div class="name">Every 3 days</div>
+            <div class="per">≈ 10 / month</div>
+          </div>
+          <div class="stop">
+            <div class="dot"></div>
+            <div class="name">Every day</div>
+            <div class="per">≈ 30 / month</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="detail">
+        <div>
+          <div class="headline">Weekly <span class="chip">WEEKLY REPORT</span></div>
+          <div class="about">About 4–5 snapshots a month · ≈ 975 runs/mo for this brand (225 runs per snapshot). Each run lands before your weekly report.</div>
+          <div class="days">
+            <span class="day sel">M</span><span class="day">T</span><span class="day">W</span><span class="day">T</span><span class="day">F</span><span class="day">S</span><span class="day">S</span>
+          </div>
+        </div>
+        <div class="right">
+          <div class="next">Next run <span>Mon, Dec 21</span></div>
+          <div class="unit">then every Monday</div>
+          <span class="timepick">Run at 09:00 ▾</span>
+        </div>
+      </div>
+
+      <div class="foot">
+        <div class="fine">Saving a schedule uses 0 runs · Runs draw from your normal balance</div>
+        <div><span class="pause">Pause automatic runs</span><button class="btn">Save schedule <span class="arr">→</span></button></div>
+      </div>
+    </section>
+
+    <!-- danger -->
+    <section class="card danger">
+      <h3>Delete Brand</h3>
+      <div class="sub">Permanently remove this brand and its history.</div>
+    </section>
+  </main>
+</div>
+</body>
+</html>
