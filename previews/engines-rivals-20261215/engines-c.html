@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Engines — C 矩阵表</title><link rel="stylesheet" href="assets/app.css"></head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="wordmark" href="#">CitMark<span>.</span></a><span class="ws">Brewgear · Growth</span>
+  <div class="top-right"><span>Settings</span><span class="avatar">B</span></div>
+</div></header>
+<nav class="subnav"><a href="rivals-a.html">Brand &amp; Rivals</a><a class="on" href="#">AI Engines</a></nav>
+
+<main class="page narrow">
+  <div class="p-head"><h1>AI Engines</h1>
+  <p>Choose which engines each snapshot asks. Your overview always reports the standard 5 baseline, whichever extras you add.</p></div>
+
+  <section class="card">
+    <div class="mhead"><span></span><span>ENGINE</span><span class="hidemb">POOL</span><span style="text-align:right">RATE</span><span style="text-align:right">RUNS / SNAP</span></div>
+    <div class="mrow"><input type="checkbox" class="chk" data-runs="45" checked><span class="nm" style="font-weight:650">ChatGPT</span><span class="hidemb"><span class="pill ink">Standard</span></span><span class="r">1×</span><span class="r">45</span></div>
+    <div class="mrow"><input type="checkbox" class="chk" data-runs="45" checked><span class="nm" style="font-weight:650">Gemini</span><span class="hidemb"><span class="pill ink">Standard</span></span><span class="r">1×</span><span class="r">45</span></div>
+    <div class="mrow"><input type="checkbox" class="chk" data-runs="45" checked><span class="nm" style="font-weight:650">Google AI <span style="color:var(--cm-muted);font-weight:500;font-size:12.5px">AIO + AI Mode</span></span><span class="hidemb"><span class="pill ink">Standard</span></span><span class="r">1×</span><span class="r">45</span></div>
+    <div class="mrow"><input type="checkbox" class="chk" data-runs="45" checked><span class="nm" style="font-weight:650">Perplexity</span><span class="hidemb"><span class="pill ink">Standard</span></span><span class="r">1×</span><span class="r">45</span></div>
+    <div class="mrow"><input type="checkbox" class="chk" data-runs="45" checked><span class="nm" style="font-weight:650">DeepSeek</span><span class="hidemb"><span class="pill ink">Standard</span></span><span class="r">1×</span><span class="r">45</span></div>
+    <div class="mrow"><input type="checkbox" class="chk" data-runs="225"><span class="nm" style="font-weight:650">Grok</span><span class="hidemb"><span class="pill">Extension</span></span><span class="r">5×</span><span class="r">225</span></div>
+    <div class="mrow"><input type="checkbox" class="chk" data-runs="360"><span class="nm" style="font-weight:650">Claude Haiku</span><span class="hidemb"><span class="pill">Extension</span></span><span class="r">8×</span><span class="r">360</span></div>
+    <div class="mrow"><input type="checkbox" class="chk" data-runs="540"><span class="nm" style="font-weight:650">Claude Sonnet</span><span class="hidemb"><span class="pill">Extension</span></span><span class="r">12×</span><span class="r">540</span></div>
+    <div class="est"><span class="lbl">One snapshot with this mix</span><span class="big" id="estRuns">225 runs</span><span class="lbl">· 15 questions × 3 rounds · baseline stays the standard 5</span></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><h2>Cadence</h2><span class="tag pill">Auto-run</span></div>
+    <div class="track"><i id="trackFill"></i>
+      <span class="stop" style="left:0%"></span><span class="stop on" style="left:50%"></span><span class="stop" style="left:100%"></span>
+    </div>
+    <div class="stops-lbl"><span data-m="4.33" class="stoplbl">Weekly</span><span data-m="10" class="stoplbl"><b>Every 3 days</b></span><span data-m="30" class="stoplbl">Daily</span></div>
+    <div class="burn"><span class="num" id="burnNum">2,250</span><span class="of">runs / month projected · of 6,000 Growth quota</span></div>
+    <div class="qbar" id="qbar"><i style="width:37.5%"></i></div>
+    <div class="warn" id="warn">Projected to exceed your Growth monthly quota (6,000 runs). Nothing is hard-stopped — when the month's runs are used up, later snapshots are skipped automatically.</div>
+    <p class="oknote" id="oknote">Within your Growth monthly quota. If a month ever runs dry, that round is skipped automatically.</p>
+    <a class="pause-link">Pause auto-run</a>
+  </section>
+</main>
+<script>
+const quota=6000; let mult=10;
+function fmt(n){return Math.round(n).toLocaleString('en-US')}
+function upd(){
+  let snap=0; document.querySelectorAll('[data-runs]').forEach(c=>{if(c.checked)snap+=+c.dataset.runs});
+  document.getElementById('estRuns').textContent=fmt(snap)+' runs';
+  const mo=snap*mult;
+  document.getElementById('burnNum').textContent=fmt(mo);
+  const bar=document.getElementById('qbar'); bar.querySelector('i').style.width=Math.min(100,mo/quota*100)+'%';
+  bar.classList.toggle('over',mo>quota);
+  document.getElementById('warn').classList.toggle('show',mo>quota);
+  document.getElementById('oknote').style.display=mo>quota?'none':'block';
+  document.getElementById('trackFill').style.width=(mult===4.33?0:mult===10?50:100)+'%';
+  document.querySelectorAll('.stop').forEach((s,i)=>s.classList.toggle('on',[4.33,10,30][i]===mult));
+  document.querySelectorAll('.stoplbl').forEach(l=>l.innerHTML=(+l.dataset.m===mult?'<b>'+l.textContent+'</b>':l.textContent));
+}
+document.querySelectorAll('.stoplbl').forEach(l=>{l.style.cursor='pointer';l.addEventListener('click',()=>{mult=+l.dataset.m;upd()})});
+document.querySelectorAll('.stop').forEach((s,i)=>{s.style.cursor='pointer';s.addEventListener('click',()=>{mult=[4.33,10,30][i];upd()})});
+document.querySelectorAll('[data-runs]').forEach(c=>c.addEventListener('change',upd));
+upd();
+</script>
+</body></html>
