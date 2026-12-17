@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run Snapshot — running view V03 adaptation demo (full frames)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,750&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0B0C10; --surface:#12131A; --line:#262833;
+  --ink:#F4F4F1; --muted:#9BA0AE; --faint:#6B707E;
+  --accent:#FF6B35; --accent-soft:#FF8A50; --ok:#7BC47F; --bad:#E88B7D;
+  --dash:#2E3038; --bar-bg:#1C1E27;
+  --disp:"Bricolage Grotesque","Inter",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+html.light{
+  --bg:#F4F4F1; --surface:#FFFFFF; --line:#E3E1D8;
+  --ink:#17181C; --muted:#5C6068; --faint:#8A8D94;
+  --accent:#C2410C; --accent-soft:#C2410C; --ok:#2F7D3B; --bad:#B3372B;
+  --dash:#D8D5CC; --bar-bg:#FFFFFF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+.topbar{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line)}
+.wordmark{font-family:var(--disp);font-weight:750;font-size:20px;letter-spacing:-.01em}
+.wordmark i{color:var(--accent);font-style:normal}
+.topbar .brand{color:var(--muted);font-size:13.5px;border-left:1px solid var(--line);padding-left:14px}
+.topbar .sp{flex:1}
+.topbar .acct{color:var(--faint);font-size:13px}
+.page{max-width:1060px;margin:0 auto;padding:34px 22px 60px}
+.run-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+h1.run-title{font-family:var(--disp);font-weight:750;font-size:21px;line-height:1.04;letter-spacing:-.015em;margin:0}
+.elapsed{display:flex;flex:none;align-items:center;gap:8px;color:var(--muted);font-size:19px;font-variant-numeric:tabular-nums;margin-top:12px}
+.elapsed svg{width:19px;height:19px;stroke:var(--faint)}
+.run-sub{color:var(--muted);font-size:15.5px;margin:14px 0 6px;max-width:62ch}
+.stage{border-top:1px solid var(--line);padding:20px 0 22px;margin-top:18px}
+.stage-head{display:flex;align-items:baseline;gap:16px}
+.stage-num{color:var(--faint);font-size:13px;font-variant-numeric:tabular-nums;min-width:22px}
+.stage-name{font-family:var(--disp);font-weight:600;font-size:18px;letter-spacing:-.01em}
+.stage-state{margin-left:auto;font-size:15px;color:var(--muted);white-space:nowrap}
+.stage-state.done{color:var(--ok)}
+.stage-state.running{color:var(--accent-soft)}
+.stage-state .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);margin-right:7px;vertical-align:2px}
+.stage-state .tick{color:var(--ok);font-weight:600}
+.stage-sub{color:var(--muted);margin:6px 0 0 38px;font-size:15px}
+.agg{display:flex;align-items:baseline;gap:14px;margin:16px 0 0 38px;flex-wrap:wrap}
+.agg-num{font-family:var(--disp);font-weight:750;font-size:52px;line-height:.95;color:var(--accent-soft);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.agg-den{font-family:var(--disp);font-size:24px;color:var(--muted);font-variant-numeric:tabular-nums}
+.agg-label{font-family:var(--disp);font-weight:600;font-size:18px}
+.agg-note{color:var(--muted);margin:8px 0 0 38px;font-size:15px}
+.breakdown-note{margin:22px 0 0 38px;font-weight:600;font-size:15px}
+.eng-rows{margin:10px 0 0 38px;max-width:560px}
+.eng-row{display:flex;align-items:center;gap:11px;padding:7px 0}
+.eng-row svg{width:19px;height:19px;stroke:var(--muted);flex:none}
+.eng-row .nm{font-size:15px}
+.addon-tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:1px 6px;letter-spacing:.02em}
+.eng-row .dash{flex:1;border-top:2px dashed var(--dash);margin-left:10px}
+.addon-note{color:var(--muted);font-size:15px;margin:12px 0 0 38px;max-width:56ch}
+.fail-note{color:var(--bad);font-size:15px;margin:10px 0 0 38px}
+.report-swap{display:none}
+body.done .run-live{display:none}
+body.done .report-swap{display:block;animation:swapin .35s ease-out}
+@keyframes swapin{from{opacity:0}to{opacity:1}}
+.score-card{border-top:1px solid var(--line);margin-top:18px;padding:22px 0}
+.score-big{font-family:var(--disp);font-weight:750;font-size:52px;color:var(--ink)}
+.score-big.notmeasured{font-size:30px}
+.score-cap{color:var(--muted);margin-top:2px}
+.inplace-note{color:var(--faint);font-size:15px;margin-top:14px}
+.replay-btn{background:none;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 16px;font-size:13.5px;cursor:pointer;margin-top:14px}
+.replay-btn:hover{color:var(--ink);border-color:var(--faint)}
+.demo-anno{color:var(--faint);font-size:12px;font-style:italic;margin-top:8px}
+/* --- re-run: band + old report (frames 02/05/08/09) --- */
+.rerun-view{display:none}
+body.rerun .firstrun-view{display:none}
+body.rerun .rerun-view{display:block}
+.band{position:sticky;top:0;z-index:5;background:var(--bar-bg);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px}
+.band-row{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.band-stage{font-family:var(--disp);font-weight:600;font-size:18px}
+.band-count{font-variant-numeric:tabular-nums;color:var(--muted)}
+.band-count b{color:var(--accent-soft);font-size:19px}
+.band-elapsed{margin-left:auto;color:var(--muted);font-variant-numeric:tabular-nums}
+.band-track{height:4px;border-radius:2px;background:var(--dash);margin-top:10px;overflow:hidden}
+.band-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .3s ease-out}
+.band.ready .band-stage{color:var(--ok)}
+.view-summary{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:5px 13px;font-size:13px;cursor:pointer}
+.report h2{font-family:var(--disp);font-size:21px;margin:4px 0 2px}
+.report .rdate{color:var(--faint);font-size:13px}
+.kpis{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:150px}
+.kpi .v{font-family:var(--disp);font-weight:750;font-size:30px}
+.kpi .k{color:var(--muted);font-size:12.5px}
+.kpi .v.swap{animation:swapin .35s ease-out}
+.qtable{width:100%;border-collapse:collapse;margin-top:8px}
+.qtable th,.qtable td{text-align:left;padding:9px 8px;border-top:1px solid var(--line);font-size:15px;vertical-align:top}
+.qtable th{color:var(--faint);font-weight:500;font-size:12.5px}
+/* demo-only chrome */
+.demo-bar{position:fixed;right:14px;bottom:14px;z-index:50;background:var(--bar-bg);border:1px dashed var(--faint);border-radius:12px;padding:10px 12px;max-width:320px}
+.demo-bar .t{font-size:11px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-bottom:7px}
+.demo-bar button{background:none;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12.5px;margin:0 5px 5px 0;cursor:pointer}
+.demo-bar button.on{border-color:var(--accent);color:var(--accent-soft)}
+.setup{display:none;border:1px dashed var(--faint);border-radius:12px;padding:12px 14px;margin:0 0 18px}
+.setup.open{display:block}
+.setup .t{font-size:11px;letter-spacing:.08em;color:var(--faint);text-transform:uppercase;margin-bottom:8px}
+.setup label{display:inline-flex;gap:6px;align-items:center;margin:0 12px 6px 0;font-size:13.5px;cursor:pointer}
+.setup select{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:4px 7px}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+@media (max-width:600px){
+  .elapsed{font-size:16px;margin-top:8px}
+  .agg-num{font-size:44px}
+  .agg-den{font-size:20px}
+  .stage-sub,.agg,.agg-note,.breakdown-note,.eng-rows,.addon-note,.fail-note{margin-left:0}
+  .page{padding:24px 16px 110px}
+  .topbar{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <span class="wordmark">CitMark<i>.</i></span>
+  <span class="brand">CitMark</span>
+  <span class="sp"></span>
+  <span class="acct">Overview</span>
+</header>
+
+<main class="page">
+  <!-- selection setup (demo-only, drives the derivation) -->
+  <div class="setup" id="setupPanel">
+    <div class="t">Replay setup — demo only · selection drives every count</div>
+    <div id="setupEngines"></div>
+    <label>Questions
+      <select id="setupQ">
+        <option value="9">9</option>
+        <option value="12">12</option>
+        <option value="20" selected>20</option>
+      </select>
+    </label>
+    <label>Failed answers
+      <select id="setupF">
+        <option value="0" selected>0</option>
+        <option value="1">1</option>
+        <option value="3">3</option>
+      </select>
+    </label>
+  </div>
+
+  <!-- first-run view (frames 01/03/04/06/07, variants A/B/C) -->
+  <div class="firstrun-view">
+    <div class="run-live">
+      <div class="run-head"><h1 class="run-title">Running snapshot</h1>
+        <span class="elapsed"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2.5h6"/></svg><span id="elapsed">00:00</span></span>
+      </div>
+      <p class="run-sub">Most runs take 2–4 minutes. The total updates as answers arrive. Engine details appear after scoring.</p>
+      <section class="stage">
+        <div class="stage-head"><span class="stage-num">01</span><span class="stage-name">Questions locked</span>
+          <span class="stage-state done">Done <span class="tick">✓</span></span></div>
+        <p class="stage-sub" id="lockedLine"></p>
+      </section>
+      <section class="stage">
+        <div class="stage-head"><span class="stage-num">02</span><span class="stage-name">Asking the engines</span>
+          <span class="stage-state running" id="stage2State"><span class="dot"></span>Running</span></div>
+        <div class="agg"><span class="agg-num" id="aggNum">0</span><span class="agg-den" id="aggDen">/ 300</span><span class="agg-label">answers back</span></div>
+        <p class="agg-note">Returned answers across the selected engines</p>
+        <p class="breakdown-note">Engine breakdown available after scoring</p>
+        <div class="eng-rows" id="engRows"></div>
+        <p class="addon-note" id="addonNote" hidden>Add-on engines are counted separately and excluded from the headline mention rate.</p>
+        <p class="fail-note" id="failNote" hidden></p>
+      </section>
+      <section class="stage">
+        <div class="stage-head"><span class="stage-num">03</span><span class="stage-name">Scoring</span>
+          <span class="stage-state" id="stage3State">Waiting</span></div>
+        <p class="stage-sub">Scores are calculated once, after all requests finish.</p>
+      </section>
+    </div>
+    <div class="report-swap" aria-live="polite">
+      <div class="run-head"><h1 class="run-title">Snapshot report</h1></div>
+      <div class="score-card">
+        <div class="score-big" id="scoreBig">62</div>
+        <p class="score-cap">Overall score</p>
+        <p class="inplace-note" id="swapNote"></p>
+        <button type="button" class="replay-btn" id="replayRunBtn">Replay this run</button>
+        <p class="demo-anno">Demo note: replay follows the run's stored arrival timestamps; it opens only when the reader clicks — never automatically.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- re-run view (frames 02/05/08/09) -->
+  <div class="rerun-view">
+    <div class="band" id="band">
+      <div class="band-row">
+        <span class="band-stage" id="bandStage">Asking the engines</span>
+        <span class="band-count"><b id="bandNum">0</b> / <span id="bandDen">300</span> answers back</span>
+        <span class="band-elapsed" id="bandElapsed">00:00</span>
+        <button type="button" class="view-summary" id="viewSummary" hidden>View summary</button>
+      </div>
+      <div class="band-track"><div class="band-fill" id="bandFill" style="width:0%"></div></div>
+    </div>
+    <div class="report" id="reportBody">
+      <h2>Snapshot report</h2>
+      <p class="rdate" id="rdate">Dec 12 · Previous run — stays readable while the new run completes.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="v" id="kpiScore">58</div><div class="k">Overall score</div></div>
+        <div class="kpi"><div class="v" id="kpiMentions">41%</div><div class="k">Mention rate</div></div>
+        <div class="kpi"><div class="v" id="kpiAnswers">285</div><div class="k">Answers returned</div></div>
+      </div>
+      <table class="qtable">
+        <tr><th>Question</th><th>Mentioned</th><th>Top rival</th></tr>
+        <tr><td>Which tools track brand visibility in AI answers?</td><td>Yes</td><td>Peec</td></tr>
+        <tr><td>Best AI visibility platform for a small team?</td><td>Yes</td><td>—</td></tr>
+        <tr><td>How do buyers compare GEO tools?</td><td>No</td><td>Otterly</td></tr>
+        <tr><td>Which platform shows ChatGPT citations?</td><td>Yes</td><td>—</td></tr>
+        <tr><td>Affordable AI search monitoring?</td><td>No</td><td>Peec</td></tr>
+        <tr><td>Tools that track Gemini answers?</td><td>Yes</td><td>—</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+
+<div class="demo-bar" role="group" aria-label="Demo controls">
+  <div class="t">Demo scenes — not product UI</div>
+  <button data-scene="std" class="on">First run · Standard 5</button>
+  <button data-scene="addons">+ Add-ons (B)</button>
+  <button data-scene="two">A · 2 engines</button>
+  <button data-scene="rerun">Re-run · band + report</button>
+  <button data-scene="notmeasured">Not measured</button>
+  <button id="setupBtn">Replay setup</button>
+  <button id="themeBtn">Light</button>
+  <button id="finishBtn">Finish now ▸</button>
+  <button id="restartBtn">↺ Restart</button>
+</div>
+
+<script>
+const ICONS = {
+  chatgpt: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>',
+  gemini: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3c.7 4.8 2.7 6.8 7.5 7.5-4.8.7-6.8 2.7-7.5 7.5C11.3 16.3 9.3 14.3 4.5 13.5 9.3 12.8 11.3 10.8 12 3Z"/></svg>',
+  google: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M12 12h7a7 7 0 1 1-2-4.9"/></svg>',
+  perplexity: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3v18M5 8l7-5 7 5M5 8v8l7 5 7-5V8M5 13h14"/></svg>',
+  deepseek: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M3 14c3-5 7-7 11-7 4 0 7 2 7 5s-3 5-7 5c-3 0-5-1-6.5-3C6 16.5 4 16 3 14Z"/><circle cx="15.5" cy="11" r=".8" fill="currentColor"/></svg>',
+  grok: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="8.5"/><path d="M9 15.5 15.5 9M15.5 14.5v-5h-5"/></svg>',
+  haiku: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><path d="M12 3v18M12 8l-5-3M12 8l5-3M12 15l-6 2M12 15l6 2"/></svg>',
+  sonnet: '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M12 4V2.5M12 21.5V20M4 12H2.5M21.5 12H20M6 6 4.9 4.9M19.1 19.1 18 18M18 6l1.1-1.1M4.9 19.1 6 18"/></svg>'
+};
+const ORDER = [
+  ["chatgpt", "ChatGPT", false], ["gemini", "Gemini", false],
+  ["google", "Google AIO / AI Mode", false], ["perplexity", "Perplexity", false],
+  ["deepseek", "DeepSeek", false],
+  ["grok", "Grok", true], ["haiku", "Claude Haiku", true], ["sonnet", "Claude Sonnet", true]
+];
+const STD = ORDER.slice(0, 5).map(r => r[0]);
+let sel = new Set(STD), qCount = 20, failedCount = 0;
+let timer = null, startedAt = 0, back = 0, mode = "std", notMeasured = false;
+
+const $ = id => document.getElementById(id);
+function fmt(ms) { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+function rows() { return ORDER.filter(r => sel.has(r[0])); }
+function total() { return qCount * rows().length * 3; }
+
+function renderSetup() {
+  $("setupEngines").innerHTML = ORDER.map(([id, nm, addon]) =>
+    `<label><input type="checkbox" data-eng="${id}" ${sel.has(id) ? "checked" : ""}> ${nm}${addon ? " · Add-on" : ""}</label>`).join("");
+  $("setupEngines").querySelectorAll("input").forEach(cb => cb.onchange = () => {
+    cb.checked ? sel.add(cb.dataset.eng) : sel.delete(cb.dataset.eng);
+    if (!sel.size) { sel.add("chatgpt"); cb.checked = true; }
+    startRun();
+  });
+  $("setupQ").onchange = () => { qCount = +$("setupQ").value; startRun(); };
+  $("setupF").onchange = () => { failedCount = +$("setupF").value; startRun(); };
+}
+function renderRows() {
+  const rs = rows();
+  $("engRows").innerHTML = rs.map(([id, nm, addon]) =>
+    `<div class="eng-row">${ICONS[id]}<span class="nm">${nm}</span>${addon ? '<span class="addon-tag">Add-on</span>' : ''}<span class="dash"></span></div>`).join("");
+  $("lockedLine").textContent = `${qCount} questions × ${rs.length} engines × 3 rounds`;
+  $("aggDen").textContent = "/ " + total();
+  $("addonNote").hidden = !rs.some(r => r[2]);
+  $("failNote").hidden = true;
+}
+function failText(n) {
+  return n === 1
+    ? "1 answer didn't return. It's excluded from the count, not retried silently."
+    : `${n} answers didn't return. They're excluded from the count, not retried silently.`;
+}
+function tick() {
+  const el = fmt(Date.now() - startedAt);
+  $("elapsed").textContent = el; $("bandElapsed").textContent = el;
+  if (back < total() - failedCount) {
+    back = Math.min(total() - failedCount, back + 2 + Math.floor(Math.random() * 6));
+    $("aggNum").textContent = back;
+    $("bandNum").textContent = back;
+    $("bandFill").style.width = (100 * back / total()) + "%";
+    if (back >= total() - failedCount) finish();
+  }
+}
+function finish() {
+  clearInterval(timer);
+  back = total() - failedCount;
+  $("aggNum").textContent = back; $("bandNum").textContent = back;
+  $("bandFill").style.width = (100 * back / total()) + "%";
+  const s2 = $("stage2State");
+  s2.className = "stage-state done"; s2.innerHTML = 'Done <span class="tick">✓</span>';
+  const s3 = $("stage3State");
+  s3.className = "stage-state running"; s3.innerHTML = '<span class="dot"></span>Scoring';
+  if (failedCount) { const fn = $("failNote"); fn.hidden = false; fn.textContent = failText(failedCount); }
+  setTimeout(() => {
+    s3.className = "stage-state done"; s3.innerHTML = 'Done <span class="tick">✓</span>';
+    if (mode === "rerun") {
+      // frame 05: numbers swap in place; frame 09: band turns ready, reader chooses
+      const ks = $("kpiScore"); ks.textContent = "62"; ks.classList.remove("swap"); void ks.offsetWidth; ks.classList.add("swap");
+      $("kpiMentions").textContent = "44%";
+      $("kpiAnswers").textContent = back;
+      $("rdate").textContent = "Just now · Updated in place — your reading position didn't move.";
+      const band = $("band"); band.classList.add("ready");
+      $("bandStage").textContent = "Snapshot ready";
+      $("viewSummary").hidden = false;
+    } else {
+      const sb = $("scoreBig");
+      if (notMeasured) { sb.textContent = "Not measured"; sb.classList.add("notmeasured"); }
+      else { sb.textContent = "62"; sb.classList.remove("notmeasured"); }
+      $("swapNote").textContent = `${back} of ${total()} answers returned.`;
+      setTimeout(() => document.body.classList.add("done"), 650);
+    }
+  }, 1100);
+}
+function startRun() {
+  notMeasured = (mode === "notmeasured");
+  document.body.classList.remove("done");
+  document.body.classList.toggle("rerun", mode === "rerun");
+  $("band").classList.remove("ready");
+  $("viewSummary").hidden = true;
+  $("bandStage").textContent = "Asking the engines";
+  $("kpiScore").textContent = "58"; $("kpiMentions").textContent = "41%"; $("kpiAnswers").textContent = "285";
+  $("rdate").textContent = "Dec 12 · Previous run — stays readable while the new run completes.";
+  const s2 = $("stage2State");
+  s2.className = "stage-state running"; s2.innerHTML = '<span class="dot"></span>Running';
+  const s3 = $("stage3State");
+  s3.className = "stage-state"; s3.textContent = "Waiting";
+  back = 0; startedAt = Date.now();
+  $("aggNum").textContent = "0"; $("bandNum").textContent = "0";
+  $("bandDen").textContent = total();
+  $("bandFill").style.width = "0%";
+  $("elapsed").textContent = "00:00"; $("bandElapsed").textContent = "00:00";
+  renderRows();
+  clearInterval(timer);
+  timer = setInterval(tick, 420);
+}
+function setScene(name, btn) {
+  mode = name;
+  document.querySelectorAll("[data-scene]").forEach(b => b.classList.toggle("on", b === btn));
+  if (name === "std") { sel = new Set(STD); qCount = 20; failedCount = 3; }
+  if (name === "addons") { sel = new Set(ORDER.map(r => r[0])); qCount = 12; failedCount = 0; }
+  if (name === "two") { sel = new Set(["chatgpt", "perplexity"]); qCount = 12; failedCount = 1; }
+  if (name === "rerun") { sel = new Set(STD); qCount = 20; failedCount = 0; }
+  if (name === "notmeasured") { sel = new Set(STD); qCount = 20; failedCount = 0; }
+  syncSetup();
+  startRun();
+}
+function syncSetup() {
+  $("setupEngines").querySelectorAll("input").forEach(cb => cb.checked = sel.has(cb.dataset.eng));
+  $("setupQ").value = String(qCount);
+  $("setupF").value = String(failedCount);
+}
+document.querySelectorAll("[data-scene]").forEach(b => b.onclick = () => setScene(b.dataset.scene, b));
+$("setupBtn").onclick = () => $("setupPanel").classList.toggle("open");
+$("themeBtn").onclick = () => {
+  const light = document.documentElement.classList.toggle("light");
+  $("themeBtn").textContent = light ? "Dark" : "Light";
+  $("themeBtn").classList.toggle("on", light);
+};
+$("finishBtn").onclick = finish;
+$("restartBtn").onclick = startRun;
+$("viewSummary").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+$("replayRunBtn").onclick = () => {
+  const target = back;
+  document.body.classList.remove("done");
+  const s2 = $("stage2State");
+  s2.className = "stage-state running"; s2.innerHTML = '<span class="dot"></span>Replaying';
+  back = 0; $("aggNum").textContent = "0";
+  clearInterval(timer);
+  timer = setInterval(() => {
+    back = Math.min(target, back + 3 + Math.floor(Math.random() * 7));
+    $("aggNum").textContent = back;
+    if (back >= target) { clearInterval(timer); s2.className = "stage-state done"; s2.innerHTML = 'Done <span class="tick">✓</span>';
+      setTimeout(() => document.body.classList.add("done"), 500); }
+  }, 300);
+};
+renderSetup();
+if (new URLSearchParams(location.search).has("clean")) document.querySelector(".demo-bar").style.display = "none";
+failedCount = 3;
+startRun();
+</script>
+</body>
+</html>
