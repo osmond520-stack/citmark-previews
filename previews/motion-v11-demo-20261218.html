@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-cm-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CitMark 动效标准 v1.1 · 三落点实物 Demo</title>
+<style>
+@font-face{font-family:'Bricolage Grotesque';src:url('fonts/bricolage-grotesque-500-800.woff2') format('woff2');font-weight:500 800;font-display:swap}
+@font-face{font-family:'Plus Jakarta Sans';src:url('fonts/plus-jakarta-sans-200-800.woff2') format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+@font-face{font-family:'IBM Plex Mono';src:url('fonts/ibm-plex-mono-600.woff2') format('woff2');font-weight:600;font-display:swap}
+:root{
+  --cm-page:#101014; --cm-surface:#18191F; --cm-inset:#13141A; --cm-line:#333540; --cm-strong:#4A4D5B;
+  --cm-ink:#F6F6FA; --cm-body:#DADAE4; --cm-muted:#B3B3C0; --cm-sub:#A1A1AC;
+  --cm-accent:#E8541E; --cm-accent-text:#FF9069; --cm-dark-ink:#161015; --ok:#4EBE86;
+  --dur-fast:140ms; --dur-base:240ms; --ease-spring:cubic-bezier(.3,1.22,.4,1); --ease-io:cubic-bezier(.4,0,.2,1);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cm-page);color:var(--cm-body);font:400 15px/1.55 'Plus Jakarta Sans',sans-serif;padding:28px 20px 60px}
+.wrap{max-width:1160px;margin:0 auto}
+.mono{font-family:'IBM Plex Mono',monospace}
+.kicker{font:600 11px 'IBM Plex Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--cm-accent-text);margin:0 0 10px}
+h1{font:750 34px/1.12 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;color:var(--cm-ink);margin:0 0 8px}
+.lede{color:var(--cm-muted);max-width:62ch;margin:0 0 8px}
+h2.sec{font:720 22px/1.2 'Bricolage Grotesque',sans-serif;color:var(--cm-ink);margin:38px 0 4px}
+.sec-note{color:var(--cm-sub);font-size:13.5px;margin:0 0 14px;max-width:78ch}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.duo{grid-template-columns:1fr}}
+.panel{background:var(--cm-surface);border:1px solid var(--cm-line);border-radius:14px;padding:16px 18px 18px;min-height:120px}
+.panel-tag{display:inline-block;font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;padding:3px 8px;border-radius:99px;border:1px solid var(--cm-strong);color:var(--cm-muted);margin-bottom:14px}
+.panel-tag.after{border-color:var(--cm-accent);color:var(--cm-accent-text)}
+/* ---- 落点一：页签 ---- */
+.tabs{position:relative;display:flex;gap:4px;border-bottom:1px solid var(--cm-line)}
+.tab{appearance:none;background:none;border:0;padding:9px 13px 11px;font:600 14px 'Plus Jakarta Sans',sans-serif;color:var(--cm-muted);cursor:pointer}
+.tab[aria-selected="true"]{color:var(--cm-ink)}
+.marker{position:absolute;left:0;bottom:-1px;height:2px;width:40px;background:var(--cm-accent);border-radius:2px}
+.tab-body{padding:14px 2px 2px;color:var(--cm-muted);font-size:14px;min-height:44px}
+.tab-body b{color:var(--cm-ink);font-weight:650}
+/* ---- 落点二：顶栏菜单 ---- */
+.topbar{display:flex;align-items:center;justify-content:space-between;background:var(--cm-inset);border:1px solid var(--cm-line);border-radius:10px;padding:8px 12px;position:relative}
+.topbar .brand{font:750 16px 'Bricolage Grotesque',sans-serif;color:var(--cm-ink)}
+.topbar .brand i{color:var(--cm-accent);font-style:normal}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--cm-accent);color:var(--cm-dark-ink);font:700 13px 'Plus Jakarta Sans',sans-serif;border:0;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.menu{position:absolute;top:calc(100% + 8px);right:0;width:210px;background:var(--cm-surface);border:1px solid var(--cm-strong);border-radius:12px;padding:6px;box-shadow:0 18px 40px rgba(0,0,0,.45);z-index:5}
+.menu a{display:block;padding:8px 10px;border-radius:8px;color:var(--cm-body);text-decoration:none;font-size:14px}
+.menu a:hover{background:var(--cm-inset)}
+.menu .mhead{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:var(--cm-sub);padding:7px 10px 4px}
+.menuwrap{position:relative}
+/* ---- 落点三：生成钮 ---- */
+.unit{border:1px solid var(--cm-line);border-radius:12px;padding:14px 15px;background:var(--cm-inset)}
+.unit h3{margin:0 0 4px;font:650 15.5px 'Plus Jakarta Sans',sans-serif;color:var(--cm-ink)}
+.unit p{margin:0 0 12px;color:var(--cm-sub);font-size:13.5px}
+.genbtn{appearance:none;border:0;border-radius:999px;background:var(--cm-accent);color:var(--cm-dark-ink);font:700 14px 'Plus Jakarta Sans',sans-serif;min-height:42px;padding:0 20px;cursor:pointer;box-shadow:0 3px 0 #9A3412}
+.genbtn:disabled{cursor:default}
+.genbtn.holding{background:var(--cm-strong);color:var(--cm-ink);box-shadow:none}
+.draft{margin-top:12px;border:1px dashed var(--cm-strong);border-radius:10px;padding:11px 13px;color:var(--cm-body);font-size:14px;display:none}
+.draft.show{display:block}
+.passed-tag{font:600 10.5px 'IBM Plex Mono',monospace;letter-spacing:.07em;color:var(--ok);text-transform:uppercase}
+.failed-line{border:1px solid var(--cm-line);border-left:3px solid var(--cm-accent);border-radius:8px;padding:11px 13px;color:var(--cm-body);font-size:14px;display:none}
+.failed-line.show{display:block}
+.outcome{display:flex;gap:6px;align-items:center;margin:0 0 12px;font:500 11px 'IBM Plex Mono',monospace;color:var(--cm-sub);text-transform:uppercase;letter-spacing:.06em}
+.outcome button{appearance:none;background:none;border:1px solid var(--cm-strong);color:var(--cm-muted);border-radius:99px;padding:3px 10px;font:600 11px 'IBM Plex Mono',monospace;cursor:pointer}
+.outcome button[aria-pressed="true"]{border-color:var(--cm-accent);color:var(--cm-accent-text)}
+.spinner{display:inline-block;width:13px;height:13px;border:2px solid rgba(22,16,21,.35);border-top-color:var(--cm-dark-ink);border-radius:50%;vertical-align:-2px;margin-right:8px}
+.replay{margin-top:12px;background:none;border:1px solid var(--cm-strong);color:var(--cm-muted);border-radius:99px;padding:5px 13px;font:600 12px 'Plus Jakarta Sans',sans-serif;cursor:pointer}
+.foot{margin-top:44px;color:var(--cm-sub);font-size:13px;border-top:1px solid var(--cm-line);padding-top:14px}
+@media (prefers-reduced-motion: no-preference){
+  .spinner{animation:spin 0.8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="kicker">Motion Standard v1.1 · 实物 Demo</p>
+<h1>动效 v1.1 三落点：改前 / 改后</h1>
+<p class="lede">左＝现行 v1 形态，右＝v1.1 增补形态。每处都可点——页签点切换、头像点开合、生成钮点全程。全部动效只动 transform / opacity，关动画时状态瞬时落定、内容完整。</p>
+
+<h2 class="sec">① 页签标记：淡换 → 滑行</h2>
+<p class="sec-note">改后：标记以 translateX ＋ scaleX 滑到新页签下（240ms · ease-in-out），宽度差走 transform 折算、不动 width/left。改前：标记一帧跳位、只有透明度在动。</p>
+<div class="duo">
+  <div class="panel"><span class="panel-tag">改前 · v1 淡换</span>
+    <div class="tabs" data-tabs="before">
+      <button class="tab" aria-selected="true">Overview</button><button class="tab" aria-selected="false">Answers</button><button class="tab" aria-selected="false">Rivals</button><button class="tab" aria-selected="false">Fix</button>
+      <span class="marker"></span>
+    </div>
+    <div class="tab-body">当前页签：<b>Overview</b></div>
+  </div>
+  <div class="panel"><span class="panel-tag after">改后 · v1.1 滑行</span>
+    <div class="tabs" data-tabs="after">
+      <button class="tab" aria-selected="true">Overview</button><button class="tab" aria-selected="false">Answers</button><button class="tab" aria-selected="false">Rivals</button><button class="tab" aria-selected="false">Fix</button>
+      <span class="marker"></span>
+    </div>
+    <div class="tab-body">当前页签：<b>Overview</b></div>
+  </div>
+</div>
+
+<h2 class="sec">② 顶栏菜单：无原点淡入 → 生长开合</h2>
+<p class="sec-note">改后：面板自头像钮下方长出（transform-origin 钉触发点，scale .96→1 ＋上移回落，240ms 弹簧落定），关闭沿原路 140ms 折回。改前：面板在原地淡入淡出、无出处。点头像开合。</p>
+<div class="duo">
+  <div class="panel"><span class="panel-tag">改前 · v1 淡入</span>
+    <div class="topbar"><span class="brand">CitMark<i>.</i></span>
+      <div class="menuwrap"><button class="avatar" data-menu="before" aria-haspopup="true" aria-expanded="false">A</button>
+      <div class="menu" hidden><div class="mhead">Acme Pool Care</div><a href="#">Account settings</a><a href="#">Plan &amp; runs</a><a href="#">Sign out</a></div></div>
+    </div>
+  </div>
+  <div class="panel"><span class="panel-tag after">改后 · v1.1 生长</span>
+    <div class="topbar"><span class="brand">CitMark<i>.</i></span>
+      <div class="menuwrap"><button class="avatar" data-menu="after" aria-haspopup="true" aria-expanded="false">A</button>
+      <div class="menu" hidden><div class="mhead">Acme Pool Care</div><a href="#">Account settings</a><a href="#">Plan &amp; runs</a><a href="#">Sign out</a></div></div>
+    </div>
+  </div>
+</div>
+
+<h2 class="sec">③ 诊断生成钮：点了变回 → 四态承诺机</h2>
+<p class="sec-note">改后四态：待命 → 按下形变（scale .98 · 140ms）→ 受理保持（禁用、静止、无转圈催促）→ 落定：成功则草稿入位、钮退场；失败则整单元转 failed 呈现＋固定一行，钮不回到待命、买家面无重试。改前：转圈等待，失败后钮原样弹回——像没点过。用上方开关选本轮结果再点生成。</p>
+<div class="duo">
+  <div class="panel"><span class="panel-tag">改前 · v1 通用异步钮</span>
+    <div class="outcome">本轮结果 <button data-outcome="ok" aria-pressed="true">成功</button><button data-outcome="fail" aria-pressed="false">失败</button></div>
+    <div class="unit" data-unit="before"><h3>方案单元 · 首页标题改写</h3><p>§06 方案视图逐单元生成（演示）</p>
+      <button class="genbtn">生成草稿</button>
+      <div class="draft">草稿已生成：标题改写稿一段（演示文本）。</div>
+    </div>
+    <button class="replay" data-reset>重置本格</button>
+  </div>
+  <div class="panel"><span class="panel-tag after">改后 · v1.1 承诺机</span>
+    <div class="outcome">本轮结果 <button data-outcome="ok" aria-pressed="true">成功</button><button data-outcome="fail" aria-pressed="false">失败</button></div>
+    <div class="unit" data-unit="after"><h3>方案单元 · 首页标题改写</h3><p>§06 方案视图逐单元生成（演示）</p>
+      <button class="genbtn">生成草稿</button>
+      <div class="draft"><span class="passed-tag">Passed</span><br>草稿已生成：标题改写稿一段（演示文本）。</div>
+      <div class="failed-line">这一项暂时没能达标，已记录，我们会处理。</div>
+    </div>
+    <button class="replay" data-reset>重置本格</button>
+  </div>
+</div>
+
+<p class="foot">验证口径（增补提案）：①滑行以 60ms 步长采样标记 x 值——改后须 ≥4 个单调中间值、总时长 240ms±10%、全程 width/left 恒定；②生长开合 1440/390 逐帧实拍；③受理保持态全程静止。reduced-motion 下三处皆瞬时落定。本页为定版评审 demo，非落版件。</p>
+</div>
+<script>
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ① 页签 */
+document.querySelectorAll('[data-tabs]').forEach(bar => {
+  const mode = bar.dataset.tabs, marker = bar.querySelector('.marker'), tabs = [...bar.querySelectorAll('.tab')], body = bar.parentElement.querySelector('.tab-body');
+  const BASE_W = 40;
+  function place(tab, animate){
+    const r = tab.getBoundingClientRect(), br = bar.getBoundingClientRect();
+    const x = r.left - br.left, w = r.width;
+    if (mode === 'before'){
+      marker.style.transition = RM ? 'none' : 'opacity 140ms ease';
+      marker.style.transform = `translateX(${x}px) scaleX(${w/BASE_W})`;
+      marker.style.transformOrigin = 'left center';
+      marker.style.opacity = '0.25';
+      requestAnimationFrame(()=>{ marker.style.opacity = '1'; });
+    } else {
+      marker.style.transition = RM ? 'none' : 'transform 240ms cubic-bezier(.4,0,.2,1)';
+      marker.style.transform = `translateX(${x}px) scaleX(${w/BASE_W})`;
+      marker.style.transformOrigin = 'left center';
+    }
+  }
+  tabs.forEach(tab => tab.addEventListener('click', () => {
+    tabs.forEach(t => t.setAttribute('aria-selected','false'));
+    tab.setAttribute('aria-selected','true');
+    body.innerHTML = '当前页签：<b>' + tab.textContent + '</b>';
+    place(tab, true);
+  }));
+  requestAnimationFrame(()=> place(tabs[0], false));
+});
+/* ② 菜单 */
+document.querySelectorAll('[data-menu]').forEach(btn => {
+  const mode = btn.dataset.menu, menu = btn.parentElement.querySelector('.menu');
+  let open = false;
+  function setMenu(show){
+    open = show;
+    btn.setAttribute('aria-expanded', String(show));
+    if (show){
+      menu.hidden = false;
+      if (mode === 'before'){
+        menu.style.transformOrigin = 'center top';
+        if (!RM){ menu.style.transition = 'none'; menu.style.opacity = '0'; menu.style.transform = 'translateY(4px)';
+          requestAnimationFrame(()=>{ menu.style.transition = 'opacity 240ms ease, transform 240ms ease'; menu.style.opacity = '1'; menu.style.transform = 'translateY(0)'; });
+        } else { menu.style.opacity = '1'; menu.style.transform = 'none'; }
+      } else {
+        menu.style.transformOrigin = 'calc(100% - 16px) -8px';
+        if (!RM){ menu.style.transition = 'none'; menu.style.opacity = '0'; menu.style.transform = 'scale(.96) translateY(-4px)';
+          requestAnimationFrame(()=>{ menu.style.transition = 'transform 240ms cubic-bezier(.3,1.22,.4,1), opacity 180ms ease'; menu.style.opacity = '1'; menu.style.transform = 'scale(1) translateY(0)'; });
+        } else { menu.style.opacity = '1'; menu.style.transform = 'none'; }
+      }
+    } else {
+      if (RM){ menu.hidden = true; return; }
+      if (mode === 'before'){
+        menu.style.transition = 'opacity 180ms ease'; menu.style.opacity = '0';
+        setTimeout(()=>{ menu.hidden = true; }, 190);
+      } else {
+        menu.style.transition = 'transform 140ms cubic-bezier(.4,0,.2,1), opacity 140ms ease';
+        menu.style.transform = 'scale(.96) translateY(-4px)'; menu.style.opacity = '0';
+        setTimeout(()=>{ menu.hidden = true; }, 150);
+      }
+    }
+  }
+  btn.addEventListener('click', e => { e.stopPropagation(); setMenu(!open); });
+  document.addEventListener('click', e => { if (open && !menu.contains(e.target)) setMenu(false); });
+});
+/* ③ 生成钮 */
+document.querySelectorAll('[data-unit]').forEach(unit => {
+  const mode = unit.dataset.unit, btn = unit.querySelector('.genbtn'), draft = unit.querySelector('.draft'), failed = unit.querySelector('.failed-line');
+  const panel = unit.closest('.panel');
+  let outcome = 'ok';
+  panel.querySelectorAll('[data-outcome]').forEach(b => b.addEventListener('click', () => {
+    panel.querySelectorAll('[data-outcome]').forEach(x => x.setAttribute('aria-pressed','false'));
+    b.setAttribute('aria-pressed','true'); outcome = b.dataset.outcome;
+  }));
+  panel.querySelector('[data-reset]').addEventListener('click', () => {
+    draft.classList.remove('show'); if (failed) failed.classList.remove('show');
+    btn.style.display = ''; btn.disabled = false; btn.classList.remove('holding');
+    btn.style.transform = ''; btn.style.boxShadow = ''; btn.textContent = '生成草稿';
+  });
+  btn.addEventListener('click', () => {
+    if (mode === 'before'){
+      draft.classList.remove('show');
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner"></span>生成中…';
+      setTimeout(() => {
+        if (outcome === 'ok'){ draft.classList.add('show'); }
+        btn.disabled = false; btn.textContent = '生成草稿';
+      }, 1500);
+    } else {
+      btn.style.transition = RM ? 'none' : 'transform 140ms ease, box-shadow 140ms ease';
+      btn.style.transform = 'scale(.98)'; btn.style.boxShadow = 'none';
+      btn.disabled = true;
+      setTimeout(() => { btn.classList.add('holding'); btn.textContent = '已受理 · 生成中'; btn.style.transform = 'scale(1)'; }, RM ? 0 : 150);
+      setTimeout(() => {
+        if (outcome === 'ok'){ btn.style.display = 'none'; draft.classList.add('show'); }
+        else { btn.style.display = 'none'; failed.classList.add('show'); }
+      }, 1700);
+    }
+  });
+});
+</script>
+</body>
+</html>
