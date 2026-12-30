@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>State — Unmeasurable Headline</title>
+<style>
+:root {
+  --bg: #F4F4F1;
+  --ink: #141519;
+  --accent: #E8490F;
+  --accent-deep: #C23A08;
+  --bg-raise: #FFFFFF;
+  --line: #DCDAD2;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.sample-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0.65;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.brand-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.page-shell {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 20px 0;
+}
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+.brand-title {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.brand-sub {
+  font-size: 13px;
+  color: var(--ink);
+  opacity: 0.7;
+  margin-top: 4px;
+}
+.top-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.date-pill {
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  padding: 2px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.card-section {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+.hero-grid {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.metric-label {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.75;
+  margin-bottom: 6px;
+}
+.unmeasurable-msg {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.metric-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.big-pct {
+  font-size: 56px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.ci-badge {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0.75;
+}
+.denom-line {
+  margin-top: 8px;
+  font-size: 14px;
+  opacity: 0.8;
+}
+.leap-pill {
+  background: var(--accent);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+.delta-note {
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  padding: 6px 12px;
+  border-radius: 6px;
+  color: var(--ink);
+}
+.tri-state-wrap { margin-top: 20px; }
+.tri-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--line);
+}
+.seg-rec { background: var(--accent); }
+.seg-men { background: var(--ink); opacity: 0.45; }
+.seg-not { background: var(--line); }
+.tri-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 13px;
+}
+.leg-item { display: inline-flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.dot-rec { background: var(--accent); }
+.dot-men { background: var(--ink); opacity: 0.45; }
+.dot-not { background: var(--line); border: 1px solid rgba(20,21,25,0.2); }
+.tri-sub { margin-top: 6px; font-size: 12px; opacity: 0.65; }
+.sec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.sec-head h2 { font-size: 16px; font-weight: 700; }
+.sec-avg, .sec-meta { font-size: 13px; opacity: 0.75; font-weight: 600; }
+.sec-note { font-size: 13px; opacity: 0.7; margin-bottom: 12px; }
+.eng-list { display: flex; flex-direction: column; gap: 10px; }
+.eng-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 56px 56px;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.eng-name { font-weight: 600; }
+.eng-track {
+  height: 10px;
+  background: var(--line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.eng-fill { height: 100%; background: var(--accent); border-radius: 999px; }
+.eng-fill-muted { height: 100%; background: var(--ink); opacity: 0.75; border-radius: 999px; }
+.eng-val { text-align: right; font-weight: 700; }
+.eng-frac { text-align: right; font-size: 12px; opacity: 0.65; }
+.rolling-line { margin-top: 14px; font-size: 13px; opacity: 0.75; }
+.leap-summary { font-size: 16px; font-weight: 700; }
+.action-list { padding-left: 20px; display: flex; flex-direction: column; gap: 12px; }
+.action-title { font-size: 14px; font-weight: 600; }
+.action-meta { font-size: 12px; opacity: 0.7; margin-top: 4px; }
+.action-meta code {
+  background: rgba(20,21,25,0.06);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.comp-grid, .src-list { display: flex; flex-direction: column; gap: 8px; }
+.comp-row, .src-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--line);
+}
+.comp-row:last-child, .src-row:last-child { border-bottom: none; }
+.cta-band {
+  background: var(--ink);
+  color: #FFFFFF;
+  margin-top: 32px;
+  padding: 40px 20px 32px;
+}
+.cta-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.cta-head { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.cta-sub { font-size: 14px; opacity: 0.78; margin-top: 6px; }
+.cta-form {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+.cta-input {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 14px;
+  font-size: 14px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg-raise);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+.cta-btn {
+  padding: 12px 22px;
+  font-size: 14px;
+  font-weight: 700;
+  background: var(--accent);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: var(--font-sans);
+}
+.site-footer {
+  max-width: 960px;
+  margin: 28px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255,255,255,0.14);
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  opacity: 0.7;
+}
+@media (max-width: 600px) {
+  .big-pct { font-size: 42px; }
+  .eng-row { grid-template-columns: 92px 1fr 48px 46px; gap: 8px; font-size: 13px; }
+  .cta-form { flex-direction: column; }
+  .cta-btn { width: 100%; }
+  .topbar { flex-direction: column; }
+  .top-meta { align-items: flex-start; flex-direction: row; }
+}
+</style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <div>
+        <h1 class="brand-title">Northwind Ceramics</h1>
+        <div class="brand-sub">Public Flex Report</div>
+      </div>
+      <div class="top-meta">
+        <span class="date-pill tabular">Dec 19, 2026</span>
+        <span class="sample-tag">Sample data</span>
+      </div>
+    </header>
+
+    <section class="card-section">
+      <div class="hero-grid">
+        
+        <div class="hero-main">
+          <div class="metric-label">Mention Rate (Standard 5 Engines)</div>
+          <div class="unmeasurable-msg">0 of 9 answers returned — not measured.</div>
+        </div>
+        
+      </div>
+      
+    </section>
+
+    <section class="card-section">
+      <div class="sec-head">
+        <h2>Standard 5 Engines Pool</h2>
+        <span class="sec-meta nowrap">3 rounds tested</span>
+      </div>
+      <div class="eng-list">
+        <div class="eng-row">
+          <div class="eng-name">ChatGPT</div>
+          <div class="eng-track"><div class="eng-fill" style="width:0%"></div></div>
+          <div class="eng-val tabular">—</div>
+          <div class="eng-frac tabular">(0/0)</div>
+        </div>
+        <div class="eng-row">
+          <div class="eng-name">Gemini</div>
+          <div class="eng-track"><div class="eng-fill" style="width:0%"></div></div>
+          <div class="eng-val tabular">—</div>
+          <div class="eng-frac tabular">(0/0)</div>
+        </div>
+        <div class="eng-row">
+          <div class="eng-name">Perplexity</div>
+          <div class="eng-track"><div class="eng-fill" style="width:0%"></div></div>
+          <div class="eng-val tabular">—</div>
+          <div class="eng-frac tabular">(0/0)</div>
+        </div>
+        <div class="eng-row">
+          <div class="eng-name">Google AI</div>
+          <div class="eng-track"><div class="eng-fill" style="width:0%"></div></div>
+          <div class="eng-val tabular">—</div>
+          <div class="eng-frac tabular">(0/0)</div>
+        </div>
+        <div class="eng-row">
+          <div class="eng-name">Bing AI</div>
+          <div class="eng-track"><div class="eng-fill" style="width:0%"></div></div>
+          <div class="eng-val tabular">—</div>
+          <div class="eng-frac tabular">(0/0)</div>
+        </div></div>
+      
+    </section>
+
+    
+        <section class="card-section">
+          <div class="sec-head">
+            <h2>Extended Engines</h2>
+            <span class="sec-avg tabular">15.7% (36/229 answers returned)</span>
+          </div>
+          <p class="sec-note">Counted separately from the headline rate above.</p>
+          <div class="eng-list">
+            <div class="eng-row">
+              <div class="eng-name">Claude Haiku</div>
+              <div class="eng-track"><div class="eng-fill-muted" style="width:57.0%"></div></div>
+              <div class="eng-val tabular">15.0%</div>
+              <div class="eng-frac tabular">(9/60)</div>
+            </div>
+            <div class="eng-row">
+              <div class="eng-name">Grok</div>
+              <div class="eng-track"><div class="eng-fill-muted" style="width:58.9%"></div></div>
+              <div class="eng-val tabular">15.5%</div>
+              <div class="eng-frac tabular">(9/58)</div>
+            </div>
+            <div class="eng-row">
+              <div class="eng-name">DeepSeek</div>
+              <div class="eng-track"><div class="eng-fill-muted" style="width:57.0%"></div></div>
+              <div class="eng-val tabular">15.0%</div>
+              <div class="eng-frac tabular">(9/60)</div>
+            </div>
+            <div class="eng-row">
+              <div class="eng-name">Meta AI</div>
+              <div class="eng-track"><div class="eng-fill-muted" style="width:66.88%"></div></div>
+              <div class="eng-val tabular">17.6%</div>
+              <div class="eng-frac tabular">(9/51)</div>
+            </div></div>
+        </section>
+    
+    
+    <section class="card-section">
+      <div class="sec-head">
+        <h2>Top 5 Sources</h2>
+      </div>
+      <div class="src-list">
+        <div class="src-row"><span>source-a.com</span><span class="tabular">12 citations</span></div>
+        <div class="src-row"><span>source-b.com</span><span class="tabular">9 citations</span></div>
+        <div class="src-row"><span>source-c.com</span><span class="tabular">6 citations</span></div>
+        <div class="src-row"><span>source-d.com</span><span class="tabular">5 citations</span></div>
+        <div class="src-row"><span>source-e.com</span><span class="tabular">4 citations</span></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="cta-band">
+    <div class="cta-inner">
+      <h2 class="cta-head">See where your brand shows up in the same AI engines.</h2>
+      <p class="cta-sub">Free 3-engine check (27 runs). No credit card required.</p>
+      <div class="cta-form">
+        <input class="cta-input" type="text" placeholder="yourbrand.com" aria-label="Domain">
+        <button class="cta-btn nowrap" type="button">Run Free Check</button>
+      </div>
+      <footer class="site-footer">
+        <span>Verified by CitMark</span>
+        <span>citmark.com</span>
+      </footer>
+    </div>
+  </section>
+</body>
+</html>
