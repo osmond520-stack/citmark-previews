@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Battle Card 1:1 Total Score (V3-B)</title>
+<style>
+:root {
+  --bg: #F4F4F1;
+  --ink: #141519;
+  --accent: #E8490F;
+  --accent-deep: #C23A08;
+  --bg-raise: #FFFFFF;
+  --line: #DCDAD2;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.5;
+}
+.tabular { font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.sample-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border: 1px solid currentColor;
+  white-space: nowrap;
+}
+
+body { display: grid; place-items: center; min-height: 100vh; padding: 24px; background: #1A1B20; }
+.poster {
+  width: 100%;
+  max-width: 720px;
+  border: 2px solid var(--ink);
+  display: grid;
+  grid-template-rows: 1fr auto;
+  overflow: hidden;
+}
+.split { display: grid; grid-template-columns: 1fr; }
+.orange {
+  background: var(--accent);
+  color: #FFFFFF;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+.top-meta { display: flex; justify-content: space-between; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.brand { font-size: 38px; font-weight: 800; letter-spacing: -0.03em; margin-top: 24px; line-height: 1.05; }
+.leap-row { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.before { font-size: 34px; font-weight: 600; opacity: 0.65; }
+.arr { font-size: 28px; opacity: 0.85; }
+.after { font-size: 84px; font-weight: 800; line-height: 0.88; letter-spacing: -0.05em; }
+.pp { background: var(--ink); color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 4px 10px; }
+.ci-txt { font-size: 16px; font-weight: 700; margin-top: 10px; opacity: 0.92; }
+.paper {
+  background: var(--bg);
+  color: var(--ink);
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.phead { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.6; padding-bottom: 10px; border-bottom: 1px solid var(--ink); margin-bottom: 14px; }
+.brow { display: grid; grid-template-columns: 26px 100px 1fr 56px; gap: 10px; align-items: center; padding: 7px 0; font-size: 14px; }
+.bidx { font-size: 11px; opacity: 0.45; }
+.bname { font-weight: 700; }
+.btrack { height: 10px; background: var(--line); }
+.bfill { height: 100%; background: var(--ink); }
+.bfill.lead { background: var(--accent); }
+.bval { text-align: right; font-weight: 800; }
+.denom { font-size: 12px; opacity: 0.72; margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--line); }
+.foot {
+  background: var(--ink);
+  color: #FFFFFF;
+  padding: 14px 40px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+@media (max-width: 720px) { .split { grid-template-columns: 1fr; } .after { font-size: 56px; } }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <div class="split">
+      <div class="orange">
+        <div class="top-meta">
+          <span>CitMark · AI Visibility</span>
+          <span class="sample-tag">Sample data</span>
+        </div>
+        <div>
+          <div class="brand">Northwind Ceramics</div>
+          
+        <div class="leap-row tabular">
+          <span class="after">14.6%</span>
+        </div>
+        <div class="ci-txt tabular">95% CI ±4.4pp</div>
+        </div>
+      </div>
+      <div class="paper">
+        <div class="phead">Standard 5 Engines · 3 Rounds</div>
+        
+      <div class="brow">
+        <span class="bidx">01</span>
+        <span class="bname">ChatGPT</span>
+        <div class="btrack"><div class="bfill lead" style="width:82.08%"></div></div>
+        <span class="bval tabular">21.6%</span>
+      </div>
+      <div class="brow">
+        <span class="bidx">02</span>
+        <span class="bname">Gemini</span>
+        <div class="btrack"><div class="bfill " style="width:60.8%"></div></div>
+        <span class="bval tabular">16.0%</span>
+      </div>
+      <div class="brow">
+        <span class="bidx">03</span>
+        <span class="bname">Perplexity</span>
+        <div class="btrack"><div class="bfill " style="width:54.34%"></div></div>
+        <span class="bval tabular">14.3%</span>
+      </div>
+      <div class="brow">
+        <span class="bidx">04</span>
+        <span class="bname">Google AI</span>
+        <div class="btrack"><div class="bfill " style="width:47.5%"></div></div>
+        <span class="bval tabular">12.5%</span>
+      </div>
+      <div class="brow">
+        <span class="bidx">05</span>
+        <span class="bname">Bing AI</span>
+        <div class="btrack"><div class="bfill " style="width:31.540000000000003%"></div></div>
+        <span class="bval tabular">8.3%</span>
+      </div>
+        <div class="denom tabular">36 mentions in 246 answers returned</div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>Verified by CitMark · 5 Engines × 3 Rounds · 95% CI</span>
+      <strong>citmark.com</strong>
+    </div>
+  </div>
+</body>
+</html>
